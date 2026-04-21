@@ -38,6 +38,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | Page | What it covers |
 |---|---|
 | [[inference/decoding-strategies]] | Autoregressive generation, temperature, top-K, nucleus sampling |
+| [[inference/prompt-engineering]] | Prompt structure, system/user prompts, best practices, versioning, defensive prompting |
 | [[inference/prompting-and-reasoning]] | Zero/few-shot, CoT, Self-Consistency, ToT, GoT |
 
 ---
@@ -50,6 +51,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[evaluation/statistical-evaluation]] | Standard errors, CIs, CLT, clustered errors, variance reduction, power analysis |
 | [[evaluation/llm-as-a-judge]] | LLM-as-a-Judge, MT-Bench, Chatbot Arena, AlpacaEval, bias types, G-Eval, RLAIF |
 | [[evaluation/agent-evaluation-and-monitoring]] | Agent quality, latency, token usage, drift, anomaly detection, monitoring |
+| [[evaluation/model-selection]] | Four-step model selection workflow, build-vs-buy trade-offs, benchmark caveats, private evals |
 | [[evaluation/alignment-evaluation]] | Agentic misalignment evaluation, SHADE-Arena, behavioral auditing agents, cross-lab findings |
 
 ---

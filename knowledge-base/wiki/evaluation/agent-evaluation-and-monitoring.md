@@ -1,7 +1,7 @@
 # Agent Evaluation and Monitoring
 
-**Related:** [[evaluation/llm-as-a-judge]] · [[evaluation/benchmarks]] · [[evaluation/statistical-evaluation]] · [[applications/agentic-patterns]] · [[applications/rag]]
-**Sources:** [[summaries/Agentic Design Patterns/19 Evaluation and Monitoring]]
+**Related:** [[evaluation/llm-as-a-judge]] · [[evaluation/benchmarks]] · [[evaluation/statistical-evaluation]] · [[evaluation/model-selection]] · [[applications/agentic-patterns]] · [[applications/rag]]
+**Sources:** [[summaries/Agentic Design Patterns/19 Evaluation and Monitoring]] · [[summaries/AI Engineering/Chapter 4]]
 
 ---
 
@@ -60,6 +60,44 @@ RAG systems should track context relevance, answer faithfulness, and factual cor
 ### A/B Testing
 
 When changing prompts, models, routing logic, or harness behavior, run side-by-side evaluations. Agent systems often regress in latency or cost before they regress in answer quality, so compare both output and operational metrics.
+
+---
+
+## Designing the Evaluation Pipeline
+
+A useful production eval stack measures more than the final answer.
+
+### Evaluate both components and outcomes
+
+- end-to-end output quality
+- intermediate component outputs
+- per-turn behavior for conversational systems
+- full-task completion, which often maps better to user value than per-turn scores
+
+### Define the rubric before the score
+
+Create a clear evaluation guideline for what counts as good and bad behavior:
+
+- choose explicit criteria such as relevance, factual consistency, safety, and format adherence
+- provide score rubrics with concrete examples
+- validate the rubric with humans before trusting automated scoring at scale
+
+### Use the right data
+
+- prefer production or production-like examples over toy prompts
+- slice data by user segment, task type, difficulty, or failure mode
+- size the evaluation set so it can actually detect the differences you care about
+
+### Evaluate the evaluator
+
+The eval pipeline itself has quality attributes:
+
+- reliability and judge-human agreement
+- cost and latency
+- correlation with business metrics
+- experiment tracking and reproducibility
+
+This makes evaluation a living subsystem rather than a one-off benchmark script. See [[evaluation/model-selection]] for the broader model selection workflow that surrounds it.
 
 ---
 

@@ -1,7 +1,7 @@
 # LLM-as-a-Judge
 
-**Related:** [[evaluation/benchmarks]] · [[evaluation/statistical-evaluation]] · [[training/fine-tuning]] · [[inference/prompting-and-reasoning]]
-**Sources:** [[summaries/Using LLMs for Evaluation - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai]]
+**Related:** [[evaluation/benchmarks]] · [[evaluation/statistical-evaluation]] · [[evaluation/model-selection]] · [[training/fine-tuning]] · [[inference/prompting-and-reasoning]]
+**Sources:** [[summaries/Using LLMs for Evaluation - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai]] · [[summaries/AI Engineering/Chapter 3]] · [[summaries/AI Engineering/Chapter 4]]
 
 ---
 
@@ -26,6 +26,8 @@ LLM-as-a-Judge is a reference-free evaluation strategy: a powerful LLM (the "jud
 | **Reference-guided** | Judge sees a reference solution alongside responses | Best for math/coding; requires ground truth |
 
 **Combining with CoT:** Append a zero-shot CoT instruction ("explain your reasoning before scoring"). Ask for rationale *before* the score — rationales generated after the score are not supported by it.
+
+**Scoring tip:** judges tend to behave more reliably with classification-like decisions or small discrete scales such as `1-5` than with wide continuous numeric ranges.
 
 ---
 
@@ -72,6 +74,19 @@ Additional weaknesses: judges struggle with questions they cannot answer themsel
 
 ---
 
+## Operational Risks
+
+Even when judge-human agreement is high, LLM judges create a separate measurement system with its own failure modes:
+
+- **Inconsistency:** repeated runs or prompt edits can change scores
+- **Criteria ambiguity:** a label such as "faithfulness" is not standardized across frameworks
+- **Cost and latency:** strong judges can double or quadruple evaluation cost
+- **Privacy and IP exposure:** proprietary judges require shipping evaluation data to a provider
+
+This is why mature teams version judge prompts, keep the judge model fixed during comparisons, and treat judge scores as one signal inside a broader evaluation stack.
+
+---
+
 ## G-Eval
 
 Framework proposing two improvements for pointwise LLM evaluation:
@@ -87,6 +102,9 @@ G-Eval achieves Spearman 0.514 with human ratings on summarization — a signifi
 
 When proprietary judges are unavailable or self-enhancement bias is a concern, specialized open-source judges can be fine-tuned:
 
+- **Reward models** score a single `(prompt, response)` pair and are common inside RLHF pipelines
+- **Reference-based judges** compare a candidate against one or more gold answers
+- **Preference models** choose which of two responses is better for a prompt
 - **Prometheus** (Kim et al. 2023, 2024): LLaMA fine-tuned specifically for fine-grained evaluation
 - JudgeLM, PandaLM, Generative Judge — other fine-tuned evaluator families
 - LLaMA-3 as base model largely closes the gap with proprietary judges

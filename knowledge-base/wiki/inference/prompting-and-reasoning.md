@@ -1,7 +1,7 @@
 # Prompting and Reasoning Strategies
 
-**Related:** [[inference/decoding-strategies]] · [[architecture/graph-neural-networks]] · [[training/fine-tuning]] · [[concepts/agi-and-intelligence]] · [[applications/agentic-patterns]]
-**Sources:** [[summaries/Graph-Based Prompting and Reasoning with Language Models]] · [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/LLM Powered Autonomous Agents  Lil'Log]] · [[summaries/AI Agents from First Principles]] · [[summaries/Agentic Design Patterns/17 Reasoning Techniques]]
+**Related:** [[inference/decoding-strategies]] · [[inference/prompt-engineering]] · [[architecture/graph-neural-networks]] · [[training/fine-tuning]] · [[concepts/agi-and-intelligence]] · [[applications/agentic-patterns]]
+**Sources:** [[summaries/Graph-Based Prompting and Reasoning with Language Models]] · [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/LLM Powered Autonomous Agents  Lil'Log]] · [[summaries/AI Agents from First Principles]] · [[summaries/Agentic Design Patterns/17 Reasoning Techniques]] · [[summaries/AI Engineering/Chapter 5]]
 
 ---
 
@@ -17,6 +17,12 @@ Each level generalizes the one above — higher levels can simulate lower ones:
 | **Self-Consistency** | Multiple CoT chains + majority vote | Reduces single-path errors |
 | **Tree-of-Thought (ToT)** | Tree with backtracking | Lookahead, search, backtracking |
 | **Graph-of-Thought (GoT)** | Directed graph | Merge separate paths, feedback loops |
+
+---
+
+## Prompt Craft Versus Reasoning Search
+
+This page focuses on prompting as a *reasoning strategy*: zero-shot, few-shot, CoT, search, and tool-augmented inference-time compute. For the practical craft of writing prompts - system prompts, output schemas, prompt catalogs, prompt decomposition, and defensive prompting - see [[inference/prompt-engineering]].
 
 ---
 

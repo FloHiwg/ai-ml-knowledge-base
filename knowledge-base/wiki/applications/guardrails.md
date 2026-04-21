@@ -1,7 +1,7 @@
 # Guardrails
 
 **Related:** [[applications/prompt-injection]] · [[applications/agentic-patterns]] · [[inference/prompting-and-reasoning]]
-**Sources:** [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Agentic Design Patterns/18 Guardrails-Safety Patterns]] · [[summaries/Agentic Design Patterns/13 Human-in-the-Loop]]
+**Sources:** [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Agentic Design Patterns/18 Guardrails-Safety Patterns]] · [[summaries/Agentic Design Patterns/13 Human-in-the-Loop]] · [[summaries/AI Engineering/Chapter 4]] · [[summaries/AI Engineering/Chapter 5]]
 
 ---
 
@@ -67,6 +67,10 @@ Detects hallucinations without a reference document by exploiting sampling incon
 4. Facts that vary across samples → likely hallucinated
 
 No ground truth or retrieved context required. Works on any LLM that supports sampling. Effective on long-form generation where individual fact verification is expensive.
+
+### SAFE-Style External Verification
+
+Another pattern is to decompose an answer into factual claims, search for evidence externally, and verify each claim against retrieved sources. This is slower than pure in-context checking, but it is useful when the question depends on open-world facts that are not already present in the prompt.
 
 ---
 

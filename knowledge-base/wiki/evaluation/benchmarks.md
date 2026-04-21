@@ -1,7 +1,7 @@
 # LLM Benchmarks
 
-**Related:** [[evaluation/statistical-evaluation]] · [[evaluation/llm-as-a-judge]] · [[evaluation/alignment-evaluation]] · [[concepts/scaling-and-the-bitter-lesson]]  
-**Sources:** [[summaries/The Anatomy of an LLM Benchmark]] · [[summaries/Using LLMs for Evaluation - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise]]
+**Related:** [[evaluation/statistical-evaluation]] · [[evaluation/llm-as-a-judge]] · [[evaluation/alignment-evaluation]] · [[evaluation/model-selection]] · [[concepts/scaling-and-the-bitter-lesson]]  
+**Sources:** [[summaries/The Anatomy of an LLM Benchmark]] · [[summaries/Using LLMs for Evaluation - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise]] · [[summaries/AI Engineering/Chapter 3]] · [[summaries/AI Engineering/Chapter 4]]
 
 ---
 
@@ -25,6 +25,20 @@
 - **Low discrimination** → easy questions tell you nothing about relative model quality
 - **Blind-solvable questions** → tests language priors, not the target capability
 - **No evolution plan** → benchmark saturates and becomes irrelevant within months
+
+---
+
+## Evaluation Metric Families
+
+Benchmarks are not just datasets; they also encode assumptions about *how* quality is scored.
+
+| Metric family | What it measures | Best fit | Common failure mode |
+|---|---|---|---|
+| **Functional correctness** | Whether the task actually works | Code execution, games, tool use | Hard to automate for open-ended tasks |
+| **Exact match** | Whether output exactly matches a reference | Short-form QA, math, trivia | Too brittle for paraphrases |
+| **Lexical similarity** | Overlap in words or n-grams | Translation, summarization baselines | Rewards wording overlap over truth |
+| **Semantic similarity** | Meaning-level similarity via embeddings | Open-ended text comparison | Dependent on embedding quality |
+| **Language-modeling metrics** | Next-token prediction quality | Pretraining diagnostics, contamination checks | Weak proxy for post-trained usefulness |
 
 ---
 
@@ -58,12 +72,13 @@ Curation: Write → expert solve → revise → 3 non-expert annotators validate
 
 Fixes over BBH: removes high random-chance performance, shortcut-solvable tasks, very short inputs.
 
-### IFEval / IFBench (Instruction Following)
+### IFEval / IFBench / INFOBench (Instruction Following)
 
 Focus: **objectively verifiable** instruction following (word count, format, structure) — not subjective quality.
 
 **IFEval:** 25 constraint templates → prompts with 1–3 random constraints. Binary per-instruction verification.  
-**IFBench:** 58 constraints (+29 for RLVR training). Models overfit IFEval because its constraints are often used directly in synthetic SFT data generation — IFBench performance drops vs IFEval reveal this.
+**IFBench:** 58 constraints (+29 for RLVR training). Models overfit IFEval because its constraints are often used directly in synthetic SFT data generation — IFBench performance drops vs IFEval reveal this.  
+**INFOBench:** Broader instruction-following benchmark that includes style and content constraints that are harder to verify automatically and therefore often need human or LLM-based judging.
 
 ### AlpacaEval (Dubois et al. 2024)
 
@@ -160,6 +175,29 @@ The same model can receive substantially different MMLU scores depending on whic
 - **Scoring method:** token probabilities vs sampling vs log-likelihood
 
 **Implication:** model comparisons via MMLU are only valid when the same harness is used throughout. Published leaderboard scores from different organizations are not directly comparable.
+
+---
+
+## Contamination and Leaderboard Caveats
+
+Public leaderboards are useful for narrowing the model search space, but they should not be treated as direct deployment guidance.
+
+### Why published rankings can mislead
+
+- different benchmark mixes emphasize different capabilities
+- aggregation choices (average accuracy vs win rate vs weighted blends) change rankings
+- latency, cost, and privacy constraints are usually absent from leaderboard summaries
+- reported scores may come from different harnesses, prompts, or chat templates
+
+### Detecting data contamination
+
+The core failure mode is that a model may have seen benchmark data during training, inflating its score through memorization rather than generalization.
+
+- **n-gram overlap** is the more direct test when training data is available
+- **Perplexity-based checks** are cheaper and work when training data is inaccessible, but they are only indirect evidence
+- **Clean subsets** and transparent contamination disclosure are the best mitigation when full decontamination is impossible
+
+For practical model selection, use public scores as a filter, then re-test on private or freshly collected data. See [[evaluation/model-selection]].
 
 ---
 
