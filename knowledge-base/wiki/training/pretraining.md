@@ -1,7 +1,7 @@
 # Pretraining
 
 **Related:** [[training/tokenization]] · [[training/fine-tuning]] · [[training/distributed-training]] · [[concepts/foundation-models]] · [[concepts/scaling-and-the-bitter-lesson]] · [[concepts/agi-and-intelligence]]  
-**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/Language Models GPT and GPT-2 - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/Mixture-of-Experts (MoE) LLMs - by Cameron R. Wolfe, Ph.D.]] · [[summaries/AI Engineering/Chapter 3]] · [[summaries/AI Engineering/Chapter 4]] · [[summaries/Collapsing]]
+**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/Language Models GPT and GPT-2 - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/Mixture-of-Experts (MoE) LLMs - by Cameron R. Wolfe, Ph.D.]] · [[summaries/AI Engineering/Chapter 3]] · [[summaries/AI Engineering/Chapter 4]] · [[summaries/Collapsing]] · [[summaries/microgpt]]
 
 ---
 
@@ -15,6 +15,8 @@ L = -∑_t log P(x_{t+1} | x_1, ..., x_t)
 ```
 
 The same forward pass computes the loss **at all positions simultaneously** via causal masking — the model predicts position `t+1` from positions `1..t` for every `t` in one pass.
+
+**Cross-entropy loss per position:** `loss_t = −log p(target_t)`. This is 0 when the model assigns probability 1.0 to the correct token, and → ∞ when it assigns probability ~0. For a random model over a 27-token vocabulary, starting loss ≈ −log(1/27) ≈ 3.3. microgpt reaches ~2.37 after 1,000 steps. Gradients from this loss flow back through the model via [[concepts/autograd]].
 
 ---
 

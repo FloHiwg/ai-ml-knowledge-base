@@ -1,7 +1,7 @@
 # Transformer Architecture
 
 **Related:** [[architecture/attention]] · [[architecture/positional-embeddings]] · [[training/pretraining]] · [[training/fine-tuning]] · [[inference/decoding-strategies]]  
-**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/Language Models GPT and GPT-2 - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Vision Transformers - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Mixture-of-Experts (MoE) LLMs - by Cameron R. Wolfe, Ph.D.]]
+**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/Language Models GPT and GPT-2 - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Vision Transformers - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Mixture-of-Experts (MoE) LLMs - by Cameron R. Wolfe, Ph.D.]] · [[summaries/microgpt]]
 
 ---
 
@@ -92,6 +92,16 @@ The most significant architectural modification to the decoder-only transformer 
 Key tradeoff: total parameters scale with N (requiring more GPU memory to store), but FLOPs per token remain constant. This enables significantly larger models at the same inference compute budget.
 
 See [[architecture/mixture-of-experts]] for the full MoE reference page.
+
+---
+
+## Minimal GPT Implementation (microgpt)
+
+Andrej Karpathy's [microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95) implements the complete GPT algorithm in 200 lines of dependency-free Python: character-level tokenizer, scalar autograd, attention, MLP, Adam, training loop, and inference. Key simplifications vs GPT-2: RMSNorm instead of LayerNorm, no biases, ReLU instead of GeLU, processes **one token at a time** with an explicit KV cache rather than batched parallel processing.
+
+The smallest working config is 4,192 parameters (`n_embd=16`, `n_head=4`, `n_layer=1`, `block_size=16`). The gap between microgpt and production LLMs is entirely *efficiency*, not algorithm.
+
+One non-obvious insight: microgpt builds a **KV cache during training**, which is atypical. The point is that the KV cache is always conceptually present — production training just hides it inside parallelized batched attention. See [[concepts/autograd]] for the scalar autograd engine.
 
 ---
 

@@ -341,3 +341,13 @@ Eugene Yan's practitioner account (Apr 2023) of building LLM tools on LangChain/
 **Topics:** AGI, continual-learning, model-collapse, RL, cognitive-core, multi-agent
 
 Karpathy interview arguing for calibrated AGI optimism: decade timescale, not months. LLMs are cognitively incomplete (no hippocampus analog, model collapse, RL reward sparsity). Key ideas: cognitive core (~1B param model stripped of encyclopedic memory), LLM culture and self-play as unclaimed capability unlocks, AGI blending into existing 2% GDP growth curve rather than causing discontinuous explosion.
+
+---
+
+## microgpt
+
+**File:** `summaries/microgpt.md`  
+**Type:** article  
+**Topics:** pretraining, autograd, transformer, tokenization, optimization, inference
+
+Andrej Karpathy's 200-line, zero-dependency Python implementation of a complete GPT: character-level tokenizer, scalar autograd (`Value` class), GPT-2-like architecture, Adam optimizer, training loop, and temperature sampling. Central thesis: the gap between microgpt (4,192 params) and production LLMs (hundreds of billions) is entirely *efficiency*, not algorithm. Key insight: the KV cache is conceptually always present during training — production training just hides it inside parallelized batched attention.
