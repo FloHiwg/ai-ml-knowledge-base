@@ -1,7 +1,7 @@
 # Pretraining
 
 **Related:** [[training/tokenization]] · [[training/fine-tuning]] · [[training/distributed-training]] · [[concepts/foundation-models]] · [[concepts/scaling-and-the-bitter-lesson]] · [[concepts/agi-and-intelligence]]  
-**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/Language Models GPT and GPT-2 - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/Mixture-of-Experts (MoE) LLMs - by Cameron R. Wolfe, Ph.D.]]
+**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/Language Models GPT and GPT-2 - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/Mixture-of-Experts (MoE) LLMs - by Cameron R. Wolfe, Ph.D.]] · [[summaries/AI Engineering/Chapter 3]] · [[summaries/AI Engineering/Chapter 4]]
 
 ---
 
@@ -15,6 +15,40 @@ L = -∑_t log P(x_{t+1} | x_1, ..., x_t)
 ```
 
 The same forward pass computes the loss **at all positions simultaneously** via causal masking — the model predicts position `t+1` from positions `1..t` for every `t` in one pass.
+
+---
+
+## Entropy, Cross-Entropy, and Perplexity
+
+The training loss for language modeling is a cross-entropy objective, so evaluation often reuses the same family of metrics:
+
+```
+H(P)      = -sum_x P(x) log P(x)
+H(P, Q)   = H(P) + D_KL(P || Q)
+PPL       = exp(H(P, Q))
+```
+
+- **Entropy** measures the average information content of the data distribution itself.
+- **Cross-entropy** measures how difficult the true distribution `P` is for the model distribution `Q` to predict.
+- **Perplexity** converts that uncertainty into an easier-to-read scale: lower perplexity means the model is less surprised by the next token.
+
+Two normalized variants are common when tokenization differs across models:
+
+- **BPC** (bits per character)
+- **BPB** (bits per byte)
+
+These are better than raw token-level perplexity when comparing systems with different vocabularies or tokenizers.
+
+### What Perplexity Is Good For
+
+- tracking pretraining progress
+- comparing language-model fit on a fixed dataset
+- flagging possible contamination or memorization when scores become suspiciously low
+- spotting abnormal or out-of-distribution text when scores become unusually high
+
+### Where Perplexity Breaks Down
+
+Perplexity is an intrinsic next-token metric, not a full capability metric. After post-training, especially with [[training/fine-tuning]], a model can become more useful for users while its perplexity worsens. That is why deployment decisions need task-based evaluation in addition to language-model loss.
 
 ---
 
