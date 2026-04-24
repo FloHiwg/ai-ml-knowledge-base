@@ -4,6 +4,26 @@ A compact index of all processed sources. Loaded in full for Q&A — keep each e
 
 ---
 
+## AI Models Collapse When Trained on Recursively Generated Data — Shumailov et al.
+
+**File:** `summaries/Collapsing.md`  
+**Type:** paper  
+**Topics:** model-collapse, synthetic-data, pretraining, training-data, scaling
+
+Nature 2024 paper (Shumailov et al.) proving that recursive training on model-generated data causes irreversible model collapse: tail distributions vanish, variance collapses to zero (Theorem 3.1), and perplexity on real data rises monotonically. Demonstrated on OPT-125m/wikitext2 across 9 generations. Key mitigation: preserving even 10% real human data dramatically slows collapse. Establishes human-generated data as a compounding strategic resource.
+
+---
+
+## Skill authoring best practices — Claude API Docs
+
+**File:** `summaries/Skill authoring best practices - Claude API Docs.md`  
+**Type:** article  
+**Topics:** skills, progressive-disclosure, instruction-budget, agent-harness, evaluation
+
+Anthropic's official guide to authoring Claude API Skills (SKILL.md files). Covers conciseness principles, degrees of freedom (high/medium/low), progressive disclosure file patterns, the one-level-deep reference rule, the Claude A/B iterative development pattern, evaluation-driven development, and the plan-validate-execute pattern for destructive operations. Central rule: challenge every token — only add what Claude genuinely lacks.
+
+---
+
 ## Detecting misbehavior in frontier reasoning models — OpenAI
 
 **File:** `summaries/Detecting misbehavior in frontier reasoning models  OpenAI.md`  
