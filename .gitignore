@@ -1,6 +1,5 @@
 knowledge-base/raw/books/*
-*/.DS_Store
-.DS_Store
+**/.DS_Store
 tools/search/search.db
 tools/search/search.db-shm
 tools/search/search.db-wal
