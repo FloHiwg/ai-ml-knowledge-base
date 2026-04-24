@@ -64,6 +64,8 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[concepts/foundation-models]] | Pretrain-then-adapt paradigm, transfer learning |
 | [[concepts/agi-and-intelligence]] | AGI timelines, cognitive deficits, cognitive core, model collapse, RL limitations, LLM culture |
 | [[concepts/distillation]] | Knowledge distillation, DeiT distillation token, capability distillation (DeepSeek-R1) — three distinct uses disambiguated |
+| [[concepts/model-collapse]] | Model collapse: generational training on synthetic data, two phases, theoretical proofs, mitigations |
+| [[concepts/autograd]] | Backpropagation, computation graphs, chain rule, scalar `Value` engine (microgpt) |
 
 ---
 

@@ -1,7 +1,7 @@
 # Tokenization
 
 **Related:** [[training/pretraining]] · [[architecture/transformer]] · [[architecture/positional-embeddings]]  
-**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]]
+**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/microgpt]]
 
 ---
 
@@ -14,6 +14,12 @@ Raw text  →  Tokenizer  →  Token IDs  →  Token Embeddings  →  + Position
 ---
 
 ## Tokenization Algorithms
+
+### Character-Level (simplest)
+
+Assign one integer per unique character. No merges, no special handling — just `sorted(set(all_chars))`. Used by microgpt: 26 lowercase letters + 1 BOS token = vocabulary of 27. Also requires a special `BOS` (Beginning of Sequence) token to delimit documents: `[BOS, e, m, m, a, BOS]`. The model learns that BOS starts and ends a sequence.
+
+Downside: long sequences (every character is a token) and no subword generalisation. Only practical for tiny datasets or educational purposes.
 
 ### BPE — Byte Pair Encoding
 

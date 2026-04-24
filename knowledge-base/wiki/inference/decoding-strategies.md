@@ -1,7 +1,7 @@
 # Decoding Strategies
 
 **Related:** [[architecture/transformer]] · [[training/pretraining]] · [[inference/prompting-and-reasoning]]  
-**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]]
+**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/microgpt]]
 
 ---
 
@@ -99,3 +99,5 @@ The forward pass code is the same — just pass `targets=None` during inference.
 In practice, inference is accelerated with a **KV cache** — storing the Key and Value tensors for all previously generated tokens so they don't need to be recomputed at each step. This reduces per-step compute from O(n) to O(1) (for the new token only).
 
 Most production LLM frameworks (vLLM, TGI, llama.cpp) implement KV caching automatically.
+
+microgpt makes the KV cache explicit by passing `keys` and `values` lists to the forward function and appending to them at each step — which exposes the insight that **the KV cache is conceptually present even during training**; production training just hides it inside parallelized batched attention over the full sequence. See [[architecture/attention]] for KV cache variants (MQA, GQA, MLA) that reduce memory footprint.
