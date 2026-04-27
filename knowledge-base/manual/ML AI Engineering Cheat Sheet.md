@@ -2,7 +2,7 @@
 
 ## Linear Regression
 
-Model to come up with a polynomial formula to
+Model to come up with a polynomial formula that maps input features to a continuous output. The model learns weights $w$ and a bias $b$ such that $\hat{y} = w^T x + b$. Training minimizes mean squared error (MSE) between predictions and ground truth via gradient descent. Works well when the relationship between inputs and output is approximately linear; polynomial features can extend it to non-linear relationships.
 
 ## SVM (90s - 10s)
 
@@ -119,6 +119,45 @@ The task that was used to train BERT was not as much as GPT related to generatin
  -  GPT-2 increased only the size of the training data, so more data in the training corpus to outperform GPT-1 and a lot of other models on downstream tasks.
 	 - Tasks that require text understanding but not in particular the generation of text 
 
+### Mixture of Experts (MoE)
+
+Instead of activating every parameter for every token, an MoE model routes each token to only a subset of specialized sub-networks called **experts**.
+
+- A **router** (small learned network) picks the top-K experts for each token (usually K=2)
+- Only the selected experts compute; the rest sit idle
+- **Active parameters << Total parameters** — GPT-4 reportedly has ~1.8T total parameters but activates ~220B per token
+
+Why it matters:
+- Train a large model cheaply by keeping active compute constant
+- Inference cost tied to active params, not total params
+- Used by: GPT-4, Mixtral 8x7B, DeepSeek-V2/V3, Gemini
+
+Downside: higher memory footprint (all experts must fit in GPU RAM), expert load balancing is tricky.
+
+### Diffusion Models
+
+An alternative generative approach that dominates image synthesis (Stable Diffusion, DALL-E 3, Midjourney).
+
+**Forward process:** Gradually add Gaussian noise to training data over T steps until it becomes pure noise.
+
+**Reverse process:** Train a neural network (U-Net or Transformer) to predict and remove the noise step by step — effectively learning to generate data from noise.
+
+Why they beat GANs for images:
+- Training is stable (no adversarial collapse)
+- Cover the full data distribution (no mode collapse)
+- Can be conditioned on text via cross-attention (text-to-image)
+
+## Scaling Laws
+
+**Kaplan et al. (OpenAI, 2020):** Model performance (loss) follows a power law with respect to model size (N), dataset size (D), and compute (C). Doubling compute yields predictable improvement. This justified the GPT scaling trajectory.
+
+**Chinchilla (DeepMind, 2022):** Kaplan's models were undertrained. The compute-optimal ratio is roughly **20 tokens per parameter** — a 70B model should train on ~1.4T tokens. Models like GPT-3 were trained on too few tokens for their size.
+
+Implications:
+- LLaMA / Mistral trained smaller models on more data → matched or beat much larger undertrained models
+- Inference cost matters as much as training cost — a smaller well-trained model is cheaper to serve
+- The "bitter" version of the bitter lesson: just scale data and compute, the recipe is known
+
 ## Bitter lesson (Rich Sutton)
 
 **Core Thesis:** In the long run, the only thing that matters in AI is leveraging **computation**. Human-designed "tricks," rules, and specialized knowledge (heuristics) consistently lose to general-purpose methods that scale with Moore's Law.
@@ -158,7 +197,72 @@ Why we love it: It is computationally "cheap" (fast) and allows the model to lea
 
 ### Tanh
 
+Maps any input to a value between -1 and 1: $f(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}$
+
+Zero-centered (unlike Sigmoid), which helps gradient flow. Still suffers from vanishing gradients for very large or small inputs. Used in LSTMs for the cell state update and in RNNs before ReLU became dominant.
+
 ### Sigmoid
+
+Maps any input to a value between 0 and 1: $f(x) = \frac{1}{1 + e^{-x}}$
+
+Useful for binary classification output layers where the result should be interpreted as a probability. Not used in hidden layers anymore because: (1) it is not zero-centered and (2) it causes severe vanishing gradients for large positive or negative inputs, making training very slow.
+
+# Tokenization
+
+Before any text is processed by an LLM it must be converted into tokens — the atomic units the model operates on.
+
+**Key idea:** A token is not a word. It is a subword unit. "unhappiness" might become ["un", "happi", "ness"] — 3 tokens. This matters for cost (APIs charge per token) and context length.
+
+## Byte-Pair Encoding (BPE)
+
+The dominant algorithm used by GPT models. Starts from individual characters and iteratively merges the most frequent adjacent pair into a new token until a target vocabulary size is reached (e.g. 50k or 100k tokens).
+
+- Used by: GPT-2, GPT-4, LLaMA, Mistral
+- Efficient at representing rare words by breaking them into known subwords
+
+## WordPiece
+
+Similar to BPE but merges based on likelihood rather than raw frequency.
+
+- Used by: BERT, DistilBERT
+- Tokens start with `##` to signal continuation (e.g. `play`, `##ing`)
+
+## SentencePiece
+
+Language-agnostic tokenizer that works directly on raw text without pre-tokenization. Handles non-Latin scripts well.
+
+- Used by: T5, LLaMA (with a BPE variant), multilingual models
+
+## Why it matters for engineers
+
+- Longer words and non-English text use more tokens — affects cost and context budget
+- Code uses tokens differently than prose (operators, whitespace)
+- Prompt optimization sometimes means finding shorter token-equivalent phrasings
+
+---
+
+# Embeddings
+
+An embedding is a dense vector representation of a token, word, sentence, or document in a high-dimensional space (e.g. 768 or 1536 dimensions). Points that are semantically similar are close together in this space.
+
+## Token Embeddings (inside a model)
+
+Every token in the vocabulary has a learned embedding vector. These are the first layer of any Transformer — the model looks up the vector for each input token and that becomes the initial representation.
+
+## Sentence / Document Embeddings
+
+Models trained specifically to produce meaningful embeddings for entire sentences or documents (not just tokens):
+
+- **sentence-transformers** (SBERT) — bi-encoder approach, widely used for semantic search
+- **OpenAI text-embedding-3** — proprietary, high quality, popular for RAG pipelines
+- **Cohere Embed** — strong multilingual support
+- **BGE / E5** — open-weight alternatives, competitive with commercial options
+
+## Why chunking is needed in RAG (answering the TODO in this doc)
+
+A single embedding vector must compress all meaning of the text into a fixed-size vector. Longer texts lose more information through this compression. Short, focused chunks (e.g. 256–512 tokens) preserve semantic meaning better and make retrieval more precise. The trade-off: too small loses context, too large loses precision.
+
+---
 
 # Agentic Patterns
 
@@ -228,7 +332,12 @@ Long term → across multiple sessions (memory bank)
 
 ## Learning and Adapting
 
-- Link to section
+Agents can update their behavior over time through several mechanisms:
+
+- **In-context learning** — few-shot examples injected into the prompt shift behavior without any weight update
+- **Fine-tuning** — updating model weights on domain-specific data (see SFT section)
+- **Memory-augmented adaptation** — storing past interactions in long-term memory and retrieving relevant history at inference time
+- **Tool-driven learning** — agents that write to external stores (databases, files) effectively learn by externalizing state
 
 ## Model Context Protocol
 
@@ -288,7 +397,39 @@ Skills are like building functions and meaningful to not clutter the context of 
 
 ## Resource Aware Optimization
 
-# Post training
+Agents operating within compute or cost budgets need to adapt their behavior dynamically:
+
+- **Model routing** — use a small/cheap model for simple sub-tasks, escalate to a large model only when needed
+- **Early stopping** — detect when enough information has been gathered and skip further tool calls
+- **Caching** — cache tool results and LLM completions for repeated sub-queries
+- **Context pruning** — summarize or drop older turns to stay within the context window without losing critical state
+- **Prompt caching** — for APIs that support it (e.g. Anthropic), structure prompts so the static prefix is cached and only the dynamic suffix is billed at full price
+
+## Prompt Engineering
+
+How you structure the input to a model has a large effect on output quality without changing any weights.
+
+### Zero-shot
+
+Describe the task in the prompt with no examples. Works well for capable models on common tasks.
+
+### Few-shot
+
+Include 2–10 input/output examples in the prompt before the actual query. Shifts the model toward the demonstrated format and style.
+
+### Chain-of-Thought (CoT)
+
+Add "Let's think step by step" or show reasoning traces in few-shot examples. Forces the model to produce intermediate reasoning before the answer — dramatically improves performance on math and logic tasks.
+
+### ReAct (Reason + Act)
+
+Interleave reasoning steps with tool calls: *think → act → observe → think → act*. The model narrates its reasoning in free text, decides to call a tool, gets the result, then continues reasoning. Foundation of most modern agent loops.
+
+### System Prompts
+
+A privileged message (processed before user turns) that sets the model's role, constraints, and persona. At inference time, the system prompt is typically cached and does not count toward per-request latency costs.
+
+# Post Training
 
 # RAG
 
@@ -304,6 +445,34 @@ TODO: What is the reason for chunking and the max text size when the text gets a
 ### RAG Graph
 
 Instead of saving the data in a flat structure it retains some more relational information how the different information are related and interconnected.
+
+## Chunking Strategies
+
+How you split documents before embedding has a large effect on retrieval quality.
+
+| Strategy | Description | Best for |
+|---|---|---|
+| **Fixed-size** | Split every N tokens with M token overlap | Simple baseline |
+| **Sliding window** | Overlapping windows to prevent context loss at chunk boundaries | Dense prose |
+| **Semantic** | Split at sentence/paragraph boundaries detected by an embedding similarity drop | Structured documents |
+| **Parent-document** | Embed small child chunks for precision, retrieve the larger parent for context | Long documents with varied topics |
+| **Recursive** | Try paragraph → sentence → word boundaries in order until chunk is small enough | Code, markdown |
+
+## Hybrid Search
+
+Combine dense retrieval (vector similarity) and sparse retrieval (BM25 keyword matching) and merge results with a score fusion algorithm like **Reciprocal Rank Fusion (RRF)**.
+
+- Dense search finds semantically similar chunks even with different wording
+- Sparse search catches exact keyword matches that semantic search misses (product codes, names, rare terms)
+- Together they reliably outperform either approach alone
+
+## HyDE — Hypothetical Document Embeddings
+
+Instead of embedding the user's query directly, use an LLM to generate a hypothetical answer first, then embed that answer and use it as the search vector.
+
+- Queries are often short and information-sparse; hypothetical answers are longer and denser
+- Bridges the vocabulary gap between short queries and long document chunks
+- Works well when the query style differs significantly from the corpus style
 
 ## Retrieval techniques
 
@@ -407,6 +576,18 @@ Usually this is done based on Human Feedback (RLHF)
 
 Part of the weights are frozen when doing the post training. Prevents catastrophically forgetting.
 
+#### LoRA — Low-Rank Adaptation
+
+The dominant PEFT method. Instead of updating the full weight matrix $W$, LoRA injects two small trainable matrices $A$ and $B$ (with $r \ll d$) such that the update is $\Delta W = AB$. Only $A$ and $B$ are trained; $W$ is frozen.
+
+- Reduces trainable parameters by 100–10000x
+- At inference the adapter can be merged back into $W$ with zero overhead
+- **QLoRA** — same idea but the frozen base model is quantized to 4-bit, allowing fine-tuning of 70B models on a single GPU
+
+#### Adapter Layers
+
+Insert small bottleneck networks between Transformer layers. Only the adapters are trained. Slightly less efficient than LoRA but was the original PEFT approach (Houlsby et al., 2019).
+
 ### Imitation Learning 
 
 - using a proprietary model to generate a dataset to train a open weight model
@@ -430,6 +611,88 @@ The RL algorithm used by DeepSeek-R1. Alternative to PPO:
 
 The trend: RL algorithms for LLMs are simplifying (PPO → GRPO → REINFORCE variants) while RL training scale increases.
 
+### Constitutional AI (RLAIF)
+
+Anthropic's alternative to human-labeled RLHF. Instead of human annotators scoring outputs, a model critiques its own outputs against a written set of principles (the "constitution") and generates revised versions. A preference dataset is then built from these AI-generated critiques to train the reward model.
+
+- Scales better than human annotation
+- The constitution makes alignment decisions explicit and auditable
+- Used to train Claude models
+
+### Knowledge Distillation
+
+A technique to transfer the "knowledge" of a large **teacher** model into a smaller **student** model. The student is trained to match the teacher's output distribution (soft labels / logits), not just the hard ground-truth labels.
+
+- Soft targets carry more information than one-hot labels (e.g. the teacher's confidence across wrong classes)
+- Produces small models that punch above their parameter count
+- Distinct from imitation learning: distillation uses the teacher's logits; imitation learning uses the teacher's generated text as SFT data
+
+# Inference
+
+## Sampling Strategies
+
+At inference time the model produces a probability distribution over the vocabulary at each step. How you sample from that distribution controls creativity vs. determinism.
+
+| Strategy | How it works | Use case |
+|---|---|---|
+| **Greedy** | Always pick the highest probability token | Fast, deterministic, often repetitive |
+| **Beam search** | Keep top-K candidate sequences at each step | Translation, summarization (structured output) |
+| **Temperature** | Divide logits by T before softmax. T<1 sharpens, T>1 flattens the distribution | Creative writing (T~0.9), factual Q&A (T~0.1) |
+| **Top-K** | Sample only from the K most likely tokens | Reduces tail risk |
+| **Top-P (nucleus)** | Sample from the smallest set of tokens whose cumulative probability ≥ P | Adaptive K; more principled than fixed K |
+
+In practice: temperature + top-p together (e.g. T=0.8, p=0.95) is the default for most open-weight serving.
+
+## Quantization
+
+Reducing the numerical precision of model weights to save memory and speed up inference with acceptable quality loss.
+
+| Format | Bits per weight | Memory saving vs FP16 | Notes |
+|---|---|---|---|
+| FP16 / BF16 | 16 | baseline | Standard training precision |
+| INT8 | 8 | 2x | Near-lossless for most models |
+| INT4 / GPTQ | 4 | 4x | Some quality loss, large models hold up better |
+| GGUF (llama.cpp) | 2–8 | varies | CPU-friendly format for local inference |
+
+**QLoRA** fine-tuning uses INT4 quantization of the base model during training.
+
+## KV Cache
+
+During autoregressive generation, the model recomputes attention for all past tokens at every new step — wasteful. The KV cache stores the Key and Value matrices from previous steps so only the new token needs to be processed.
+
+- Makes inference much faster (linear instead of quadratic cost per step)
+- The main memory bottleneck at inference — limits effective batch size
+- **Paged Attention** (vLLM) manages KV cache in pages like OS virtual memory, dramatically improving GPU utilization
+
+## Speculative Decoding
+
+Use a small fast **draft model** to generate K tokens in one shot, then verify all K with the large model in a single forward pass. If the large model agrees with the draft, K tokens are accepted at the cost of one step.
+
+- Speeds up large model inference without changing output distribution
+- Requires a compatible smaller model (same tokenizer, similar distribution)
+
+# Evaluation
+
+## Perplexity
+
+The standard metric for language model quality during pre-training. Measures how "surprised" the model is by a held-out text corpus. Lower is better.
+
+$PPL = \exp\left(-\frac{1}{N}\sum_{i=1}^{N} \log P(w_i | w_{<i})\right)$
+
+Limitation: perplexity does not correlate well with task performance or instruction-following quality.
+
+## Key Benchmarks
+
+| Benchmark | What it tests |
+|---|---|
+| **MMLU** | 57-subject academic knowledge (high school → PhD) |
+| **HumanEval / MBPP** | Code generation correctness (unit tests) |
+| **MATH / GSM8K** | Mathematical reasoning |
+| **GPQA** | Graduate-level science Q&A, hard for non-experts |
+| **MT-Bench / Arena** | Multi-turn instruction following; human preference |
+| **BLEU / ROUGE** | N-gram overlap for translation and summarization |
+
+Benchmark saturation is a real problem — models trained on benchmark data inflate scores without improving real-world capability.
 
 # Further concepts, ideas and terms 
 
@@ -446,4 +709,26 @@ How much data does a model need to learn a specific task? A human need fairly fe
 
 ## Scaling 
 
-AI scaling was at first limited by the amount of data used for pretraining especially GPT 1 and 2 were heavily scaled and limited by this factor. Afterwards it is about fine tuning and the fine tuning data in terms of SFT where humans need to collect and curate a data set that contains specified the way how the LLM should behave. 
+AI scaling was at first limited by the amount of data used for pretraining especially GPT 1 and 2 were heavily scaled and limited by this factor. Afterwards it is about fine tuning and the fine tuning data in terms of SFT where humans need to collect and curate a data set that contains specified the way how the LLM should behave.
+
+## Hallucination
+
+When a model generates confident-sounding but factually incorrect or fabricated content. Root causes:
+
+- **Knowledge gap** — the fact wasn't in the training data or was seen rarely
+- **Memorization vs. generalization** — the model pattern-matches to plausible-sounding continuations rather than retrieving facts
+- **Sycophancy** — RLHF trains models to produce responses users rate highly; users often prefer confident answers
+
+Mitigations: RAG (grounding in retrieved facts), citation requirements, sampling at low temperature, chain-of-thought for reasoning tasks, constitutional AI to reduce sycophancy.
+
+## Positional Encodings
+
+Transformers see all tokens in parallel and have no inherent sense of order. Positional encodings inject position information.
+
+**Absolute (original Transformer):** Fixed sinusoidal signals added to token embeddings. Works but doesn't generalize well beyond the training sequence length.
+
+**RoPE — Rotary Position Embedding:** Encodes position by rotating the Query and Key vectors in the attention computation. Relative positions are naturally captured. Generalizes better to longer sequences. Used by LLaMA, Mistral, GPT-NeoX.
+
+**ALiBi — Attention with Linear Biases:** Adds a linear penalty to attention scores based on distance between tokens. No learned position parameters. Strong length generalization. Used by MPT, BLOOM.
+
+**Why it matters for engineers:** Models have a maximum context length determined partly by their positional scheme. Techniques like RoPE scaling and YaRN can extend context beyond the training length with fine-tuning.
