@@ -15,6 +15,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[architecture/pre-transformer-architectures]] | CNN, RNN, LSTM, GRU, GAN |
 | [[architecture/graph-neural-networks]] | GCN, GAT, graph-based reasoning |
 | [[architecture/mixture-of-experts]] | MoE layers, routing, load balancing, expert capacity, MLA, MTP, MoE LLMs |
+| [[architecture/jepa]] | Joint Embedding Predictive Architecture: non-generative predictive world model via SSL |
 
 ---
 
@@ -66,6 +67,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[concepts/distillation]] | Knowledge distillation, DeiT distillation token, capability distillation (DeepSeek-R1) — three distinct uses disambiguated |
 | [[concepts/model-collapse]] | Model collapse: generational training on synthetic data, two phases, theoretical proofs, mitigations |
 | [[concepts/autograd]] | Backpropagation, computation graphs, chain rule, scalar `Value` engine (microgpt) |
+| [[concepts/world-models]] | Predictive world models, intuitive physics, common sense, JEPA, hierarchical planning |
 
 ---
 

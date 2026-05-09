@@ -1,7 +1,7 @@
 # AGI and the Nature of Intelligence
 
-**Related:** [[concepts/scaling-and-the-bitter-lesson]] · [[concepts/foundation-models]] · [[training/pretraining]] · [[training/continual-learning]] · [[training/reasoning-models]] · [[applications/agentic-patterns]]  
-**Sources:** [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/Collapsing]]
+**Related:** [[concepts/scaling-and-the-bitter-lesson]] · [[concepts/foundation-models]] · [[training/pretraining]] · [[training/continual-learning]] · [[training/reasoning-models]] · [[applications/agentic-patterns]] · [[concepts/world-models]] · [[architecture/jepa]]  
+**Sources:** [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/Collapsing]] · [[summaries/A Path Towards Autonomous Machine Intelligence]]
 
 ---
 
@@ -177,4 +177,35 @@ Karpathy's framework:
 - Self-driving as calibration: perfect Waymo demo in 2014, still not commercially viable at scale in 2025
 
 **"It's the decade of agents, not the year of agents."**
+
+---
+
+## Alternative Architectures: LeCun's World Model Engine
+
+Andrej Karpathy's analysis (see above) focuses on the **capabilities gaps** of current LLMs. Yann LeCun's alternative framing proposes a fundamentally different cognitive architecture that addresses those gaps at the architecture level rather than the training-data level.
+
+### Karpathy ⟷ LeCun Correspondence
+
+| Karpathy's Critique | LeCun's Solution |
+|---|---|
+| No hippocampus / long-term memory | Short-term associative memory stores (time, state, cost) triplets; world model is learned via self-supervised observation |
+| RL is "sucking supervision through a straw" | Cost-driven model-predictive control with learned critic; most learning is SSL world model prediction, not reward |
+| LLMs are "ghosts" — no grounded experience | World models trained on sensory data (especially video), not just text |
+| No continual learning without statelessness | Configurator module reconfigures the world model per task, sharing knowledge across domains |
+
+### Single Configurable World Model
+
+LeCun's key hypothesis: the brain has a **single world model engine** (in prefrontal cortex) that is dynamically configured for any task. This is computationally efficient (hardware reuse) and enables reasoning by analogy (apply the model configured for task A to task B).
+
+The **configurator** module modulates attention and parameters of perception, world model, cost, and actor. It may correspond to the neural substrate of consciousness — a system that monitors and reconfigures the rest of the brain for the current task.
+
+### Emotions as Cost Optimization
+
+In this architecture, "emotions" emerge inevitably:
+- **Instantaneous emotions** = outputs of the intrinsic cost module (pain, pleasure, hunger)
+- **Anticipated emotions** = outputs of the trainable critic (fear, elation)
+
+An agent built on this architecture would possess something functionally equivalent to emotions because behavior is explicitly cost-driven.
+
+See [[concepts/world-models]], [[architecture/jepa]], and Karpathy's discussion of the cognitive core above for the full picture.
 
