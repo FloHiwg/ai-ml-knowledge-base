@@ -1,7 +1,7 @@
 # Prompt Injection
 
 **Related:** [[applications/agentic-patterns]] · [[inference/prompting-and-reasoning]]
-**Sources:** [[summaries/Prompt injection What's the worst that can happen]] · [[summaries/Design Patterns for Securing LLM Agents against Prompt Injections]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]]
+**Sources:** [[summaries/Prompt injection What's the worst that can happen]] · [[summaries/Design Patterns for Securing LLM Agents against Prompt Injections]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]] · [[summaries/AI Engineering/Chapter 5]]
 
 ---
 
@@ -118,6 +118,27 @@ The most impactful protection right now. Developers must understand this attack 
 
 ### Accept Prompt Leaks as Inevitable
 Stop treating system prompts as secrets. Focus on robustness of behavior, not obscurity of instructions.
+
+---
+
+## Evaluating Defenses
+
+Defenses should be measured, not just described.
+
+- **Violation rate:** how often malicious or adversarial prompts succeed
+- **False refusal rate:** how often safe requests are blocked unnecessarily
+
+The trade-off matters: a system that blocks everything looks safe on paper but is unusable in practice.
+
+### Model-level instruction hierarchy
+
+One common defense goal is to teach the model to prioritize instruction sources in an explicit order:
+
+```
+system prompt > user prompt > model output > tool output
+```
+
+This can help, but it is not a full solution. As soon as the model ingests untrusted tokens in a powerful agent setting, architectural controls are still required.
 
 ---
 

@@ -1,7 +1,7 @@
 # Optimization
 
 **Related:** [[training/pretraining]] · [[training/distributed-training]]  
-**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]]
+**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/microgpt]]
 
 ---
 
@@ -67,6 +67,27 @@ optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate,
 GPT-2-style initialization:
 - Most weights: normal distribution `N(0, 0.02)`
 - Residual projection layers (output of attention and FFN): scaled by `1/sqrt(2 × n_layers)` — prevents variance from accumulating through deep residual stacks
+
+---
+
+## Adam from Scratch
+
+microgpt implements Adam without any library, showing the core algorithm clearly:
+
+```python
+m[i] = β1·m[i] + (1−β1)·p.grad        # first moment (momentum)
+v[i] = β2·v[i] + (1−β2)·p.grad²       # second moment (gradient variance)
+m̂ = m[i] / (1−β1^step)               # bias correction (both start at 0)
+v̂ = v[i] / (1−β2^step)
+p.data -= lr · m̂ / (√v̂ + ε)
+p.grad = 0                              # reset before next backward
+```
+
+- `m` tracks recent gradient direction (momentum, like a rolling ball) — prevents oscillation
+- `v` tracks recent squared gradient magnitude — adapts step size per parameter
+- Bias correction (`m̂`, `v̂`) accounts for cold start: both buffers initialise at 0 and need a warmup
+
+microgpt settings: `β1=0.85`, `β2=0.99`, `ε=1e-8`, linear LR decay. Production LLMs typically use `β1=0.9`, `β2=0.95`. See [[concepts/autograd]] for the backward pass that produces `p.grad`.
 
 ---
 

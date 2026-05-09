@@ -4,6 +4,26 @@ A compact index of all processed sources. Loaded in full for Q&A — keep each e
 
 ---
 
+## AI Models Collapse When Trained on Recursively Generated Data — Shumailov et al.
+
+**File:** `summaries/Collapsing.md`  
+**Type:** paper  
+**Topics:** model-collapse, synthetic-data, pretraining, training-data, scaling
+
+Nature 2024 paper (Shumailov et al.) proving that recursive training on model-generated data causes irreversible model collapse: tail distributions vanish, variance collapses to zero (Theorem 3.1), and perplexity on real data rises monotonically. Demonstrated on OPT-125m/wikitext2 across 9 generations. Key mitigation: preserving even 10% real human data dramatically slows collapse. Establishes human-generated data as a compounding strategic resource.
+
+---
+
+## Skill authoring best practices — Claude API Docs
+
+**File:** `summaries/Skill authoring best practices - Claude API Docs.md`  
+**Type:** article  
+**Topics:** skills, progressive-disclosure, instruction-budget, agent-harness, evaluation
+
+Anthropic's official guide to authoring Claude API Skills (SKILL.md files). Covers conciseness principles, degrees of freedom (high/medium/low), progressive disclosure file patterns, the one-level-deep reference rule, the Claude A/B iterative development pattern, evaluation-driven development, and the plan-validate-execute pattern for destructive operations. Central rule: challenge every token — only add what Claude genuinely lacks.
+
+---
+
 ## Detecting misbehavior in frontier reasoning models — OpenAI
 
 **File:** `summaries/Detecting misbehavior in frontier reasoning models  OpenAI.md`  
@@ -341,3 +361,13 @@ Eugene Yan's practitioner account (Apr 2023) of building LLM tools on LangChain/
 **Topics:** AGI, continual-learning, model-collapse, RL, cognitive-core, multi-agent
 
 Karpathy interview arguing for calibrated AGI optimism: decade timescale, not months. LLMs are cognitively incomplete (no hippocampus analog, model collapse, RL reward sparsity). Key ideas: cognitive core (~1B param model stripped of encyclopedic memory), LLM culture and self-play as unclaimed capability unlocks, AGI blending into existing 2% GDP growth curve rather than causing discontinuous explosion.
+
+---
+
+## microgpt
+
+**File:** `summaries/microgpt.md`  
+**Type:** article  
+**Topics:** pretraining, autograd, transformer, tokenization, optimization, inference
+
+Andrej Karpathy's 200-line, zero-dependency Python implementation of a complete GPT: character-level tokenizer, scalar autograd (`Value` class), GPT-2-like architecture, Adam optimizer, training loop, and temperature sampling. Central thesis: the gap between microgpt (4,192 params) and production LLMs (hundreds of billions) is entirely *efficiency*, not algorithm. Key insight: the KV cache is conceptually always present during training — production training just hides it inside parallelized batched attention.

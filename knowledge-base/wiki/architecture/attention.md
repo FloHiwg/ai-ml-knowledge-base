@@ -1,7 +1,7 @@
 # Attention Mechanism
 
 **Related:** [[architecture/transformer]] · [[architecture/vision-transformers]] · [[architecture/graph-neural-networks]]  
-**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/Vision Transformers - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Mixture-of-Experts (MoE) LLMs - by Cameron R. Wolfe, Ph.D.]]
+**Sources:** [[summaries/Language Model Training and Inference From Concept to Code]] · [[summaries/Vision Transformers - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Mixture-of-Experts (MoE) LLMs - by Cameron R. Wolfe, Ph.D.]] · [[summaries/microgpt]]
 
 ---
 
@@ -104,6 +104,16 @@ Standard MHA has O(n²) complexity and stores full K and V tensors per layer per
 MLA (DeepSeek-v2) is the most aggressive: K/V projections are computed from a compressed latent vector that is stored instead of the full K/V matrices. At inference, one linear projection restores the full representations. No significant accuracy cost observed.
 
 See [[architecture/mixture-of-experts]] for the MoE context where MLA appears.
+
+---
+
+## KV Cache
+
+At inference (and conceptually during training), the Keys and Values for all previous positions are cached so they don't need to be recomputed at each step. Each new token only needs to compute its own Q, K, V; then attend over all cached K/V pairs.
+
+microgpt makes this explicit — it passes `keys` and `values` lists to the `gpt()` function and appends to them at each step. Production training hides the same structure inside parallelized batched attention. During inference, most frameworks (vLLM, llama.cpp) implement KV caching automatically to reduce per-step compute from O(n) to O(1).
+
+The attention block is the **only place** where a token at position `t` can observe tokens at positions `0..t-1`. MLP blocks are purely local to position `t`.
 
 ---
 

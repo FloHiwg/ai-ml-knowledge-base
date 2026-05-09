@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "knowledge-base/wiki/training/pretraining.md",
+                "file": "knowledge-base/health-checks/2026-04-13.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "pretraining"
+              "title": "2026-04-13"
             }
           }
         ]
@@ -74,8 +74,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -157,13 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "knowledge-base/wiki/training/pretraining.md",
+                "file": "knowledge-base/health-checks/2026-04-13.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of pretraining"
+              "title": "Outline of 2026-04-13"
             }
           }
         ],
@@ -186,52 +185,52 @@
   },
   "active": "435200c0d39745bc",
   "lastOpenFiles": [
-    "knowledge-base/manual/ML AI Engineering Cheat Sheet.md",
-    "knowledge-base/summaries/Reranking Explained Why It Matters for RAG Systems.md",
-    "knowledge-base/manual/Search Interface PRD.md",
-    "knowledge-base/queries/agentfile-length-and-authorship.md",
-    "knowledge-base/summaries/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog.md",
-    "knowledge-base/raw/articles/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog.md",
-    "knowledge-base/raw/articles/Reranking Explained Why It Matters for RAG Systems.md",
-    "knowledge-base/raw/articles/Reranking Explained Why It Matters for RAG Systems/image.jpeg",
-    "knowledge-base/raw/articles/Reranking Explained Why It Matters for RAG Systems",
-    "knowledge-base/queries/harness-engineering-glossary.md",
-    "knowledge-base/queries/types-of-evaluators.md",
-    "knowledge-base/wiki/applications/rag.md",
-    "knowledge-base/summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG).md",
-    "knowledge-base/wiki/concepts/distillation.md",
-    "knowledge-base/summaries/Vision Transformers - by Cameron R. Wolfe, Ph.D..md",
-    "knowledge-base/wiki/architecture/pre-transformer-architectures.md",
     "knowledge-base/wiki/training/pretraining.md",
-    "knowledge-base/wiki/index.md",
-    "knowledge-base/wiki/applications/agent-harness.md",
+    "knowledge-base/wiki/concepts/autograd.md",
+    "knowledge-base/wiki/concepts/model-collapse.md",
+    "knowledge-base/summaries/Agentic Design Patterns/12 Exception Handling and Recovery.md",
+    "knowledge-base/summaries/Collapsing.md",
+    "knowledge-base/raw/books/Collapsing.pdf",
+    "knowledge-base/raw/books/s41586-024-07566-y.pdf",
+    "knowledge-base/manual/ML AI Engineering Cheat Sheet.md",
+    "knowledge-base/summaries/Agentic Design Patterns/19 Evaluation and Monitoring.md",
+    "knowledge-base/summaries/microgpt.md",
+    "knowledge-base/raw/articles/microgpt.md",
+    "knowledge-base/raw/articles/microgpt/microgpt.jpg",
+    "knowledge-base/raw/articles/microgpt",
+    "knowledge-base/wiki/inference/prompt-engineering.md",
+    "knowledge-base/wiki/evaluation/model-selection.md",
+    "knowledge-base/summaries/Agentic Design Patterns/20 Prioritization.md",
+    "knowledge-base/summaries/Agentic Design Patterns/21 Exploration and Discovery.md",
+    "knowledge-base/summaries/Agentic Design Patterns/01 Prompt Chaining.md",
+    "knowledge-base/summaries/Agentic Design Patterns/00 Index.md",
+    "knowledge-base/summaries/AI Engineering/Chapter 5.md",
+    "knowledge-base/summaries/AI Engineering/Chapter 3.md",
+    "knowledge-base/summaries/AI Engineering/Chapter 4.md",
+    "knowledge-base/queries/harness-engineering-glossary.md",
+    "knowledge-base/summaries/AI Engineering",
+    "knowledge-base/wiki/applications/claude-skills.md",
+    "knowledge-base/summaries/Skill authoring best practices - Claude API Docs.md",
+    "knowledge-base/raw/articles/Skill authoring best practices - Claude API Docs.md",
+    "knowledge-base/raw/articles/Skill authoring best practices - Claude API Docs/agent-skills-simple-file.png",
+    "knowledge-base/raw/articles/Skill authoring best practices - Claude API Docs/agent-skills-executable-scripts.png",
+    "knowledge-base/raw/articles/Skill authoring best practices - Claude API Docs/agent-skills-bundling-content.png",
+    "knowledge-base/raw/articles/Skill authoring best practices - Claude API Docs",
+    "knowledge-base/wiki/evaluation/agent-evaluation-and-monitoring.md",
+    "knowledge-base/queries/agentfile-length-and-authorship.md",
+    "knowledge-base/queries/concepts-around-harnesses.md",
     "knowledge-base/summaries/Harness engineering leveraging Codex in an agent-first world  OpenAI.md",
-    "knowledge-base/summaries/AINews Is Harness Engineering real - Latent.Space.md",
-    "knowledge-base/summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog.md",
-    "knowledge-base/raw/articles/Harness engineering leveraging Codex in an agent-first world  OpenAI.md",
-    "knowledge-base/summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic.md",
-    "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog.md",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/too-many-tools.png",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/terminal-bench.png",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/sub-agents.png",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/sub-agent-telephone.png",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/long-context.jpg",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/limit-case.png",
-    "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/harness-engineering.png",
-    "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/harness-components.png",
-    "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/gpt-6.png",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog",
-    "knowledge-base/raw/articles/AINews Is Harness Engineering real - Latent.Space.md",
     "knowledge-base/raw/articles/AINews Is Harness Engineering real - Latent.Space",
-    "knowledge-base/raw/articles/Scaling Managed Agents Decoupling the brain from the hands  Anthropic.md",
     "knowledge-base/raw/articles/Scaling Managed Agents Decoupling the brain from the hands  Anthropic",
-    "knowledge-base/health-checks/2026-04-13.md",
     "tools/search/search.db-journal",
     "tools/search/pyproject.toml",
-    "knowledge-base/raw/articles/Extreme Harness Engineering for Token Billionaires 1M LOC, 1B toksday, 0% human code, 0% human review — Ryan Lopopolo, OpenAI Frontier & Symphony",
-    "knowledge-base/raw/articles/How OpenAI, Gemini, and Claude Use Agents to Power Deep Research",
-    "knowledge-base/raw/articles/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise",
-    "knowledge-base/raw/articles/Evaluating RAG systems with synthetic data and LLM judge - Modulai",
     "Untitled 1.canvas",
     "Untitled.canvas"
   ]

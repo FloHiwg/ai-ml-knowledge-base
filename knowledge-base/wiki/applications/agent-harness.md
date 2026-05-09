@@ -1,7 +1,7 @@
 # Agent Harness Engineering
 
-**Related:** [[applications/agentic-patterns]] · [[applications/prompt-injection]] · [[applications/guardrails]] · [[inference/prompting-and-reasoning]]  
-**Sources:** [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]] · [[summaries/AINews Is Harness Engineering real - Latent.Space]] · [[summaries/Harness engineering leveraging Codex in an agent-first world  OpenAI]]
+**Related:** [[applications/agentic-patterns]] · [[applications/prompt-injection]] · [[applications/guardrails]] · [[applications/claude-skills]] · [[inference/prompting-and-reasoning]]  
+**Sources:** [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]] · [[summaries/AINews Is Harness Engineering real - Latent.Space]] · [[summaries/Harness engineering leveraging Codex in an agent-first world  OpenAI]] · [[summaries/Skill authoring best practices - Claude API Docs]]
 
 ---
 
@@ -331,7 +331,7 @@ Markdown files at the repo root, deterministically injected into the system prom
 Every tool definition, agentfile line, and loaded skill consumes tokens from a finite budget. As the instruction budget shrinks, so does reasoning quality — the agent enters the "dumb zone." Three levers to stay within budget:
 
 1. **Remove irrelevant tool definitions** — disconnect unused MCP servers; prefer CLIs over MCP for tools already well-represented in training data
-2. **Progressive disclosure via skills** — load instructions on demand, not upfront
+2. **Progressive disclosure via skills** — load instructions on demand, not upfront (see [[applications/claude-skills]] for full authoring guidance)
 3. **Sub-agent isolation** — keep intermediate tool call noise out of the parent context
 
 ### Context-Efficient MCP Tool Wrapping
