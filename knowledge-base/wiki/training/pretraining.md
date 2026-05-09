@@ -36,6 +36,24 @@ The key insight: one forward pass + causal masking = next-token prediction for e
 
 ---
 
+## Perplexity
+
+Perplexity (PPL) is the standard quality metric for language models during pretraining. It measures how "surprised" the model is by a held-out corpus — lower is better.
+
+Formally, it is the exponentiated average negative log-likelihood over N tokens:
+
+```
+PPL = exp( -1/N · ∑_{t=1}^{N} log P(x_t | x_1, ..., x_{t-1}) )
+```
+
+This is equivalent to `exp(cross-entropy loss)`. A model that assigns uniform probability over a vocabulary of size V has PPL = V. A perfect model has PPL = 1.
+
+**Intuition:** PPL ≈ the effective branching factor — on average, how many equally likely next tokens does the model consider? A PPL of 20 means the model is as uncertain as if choosing uniformly among 20 options at each step.
+
+**Limitation:** Perplexity does not correlate well with downstream task performance or instruction-following quality. A model with lower PPL is not necessarily better at reasoning or following instructions. It is most useful for comparing models trained on the same tokenizer and data distribution.
+
+---
+
 ## What the Model Learns
 
 GPT-2 showed that **with sufficient capacity, a language model implicitly learns to perform downstream tasks** without any explicit training signal for those tasks — because being good at next-token prediction requires understanding syntax, semantics, world knowledge, and reasoning.

@@ -683,14 +683,14 @@ Limitation: perplexity does not correlate well with task performance or instruct
 
 ## Key Benchmarks
 
-| Benchmark | What it tests |
-|---|---|
-| **MMLU** | 57-subject academic knowledge (high school → PhD) |
-| **HumanEval / MBPP** | Code generation correctness (unit tests) |
-| **MATH / GSM8K** | Mathematical reasoning |
-| **GPQA** | Graduate-level science Q&A, hard for non-experts |
+| Benchmark            | What it tests                                      |
+| -------------------- | -------------------------------------------------- |
+| **MMLU**             | 57-subject academic knowledge (high school → PhD)  |
+| **HumanEval / MBPP** | Code generation correctness (unit tests)           |
+| **MATH / GSM8K**     | Mathematical reasoning                             |
+| **GPQA**             | Graduate-level science Q&A, hard for non-experts   |
 | **MT-Bench / Arena** | Multi-turn instruction following; human preference |
-| **BLEU / ROUGE** | N-gram overlap for translation and summarization |
+| **BLEU / ROUGE**     | N-gram overlap for translation and summarization   |
 
 Benchmark saturation is a real problem — models trained on benchmark data inflate scores without improving real-world capability.
 

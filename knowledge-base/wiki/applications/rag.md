@@ -1,7 +1,7 @@
 # RAG — Retrieval Augmented Generation
 
 **Related:** [[inference/decoding-strategies]] · [[applications/agentic-patterns]] · [[evaluation/llm-as-a-judge]]
-**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG)]] · [[summaries/Experimenting with LLMs to Research, Reflect, and Plan]] · [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai]]
+**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG)]] · [[summaries/Experimenting with LLMs to Research, Reflect, and Plan]] · [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai]] · [[summaries/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog]] · [[summaries/Reranking Explained Why It Matters for RAG Systems]]
 
 ---
 
@@ -107,6 +107,69 @@ Query-independent signals are especially useful when the retrieved top hit is te
 Use an LLM (or agent) to reason about which candidates are relevant. Expensive and context-limited, but requires no training. With fast modern LLMs, this is less of a bottleneck than it once was.
 
 **Commercial APIs:** Jina Reranker, Cohere Rerank, Voyage AI
+
+### Reranking Model Types Compared
+
+| Approach | Accuracy | Latency | Cost | Best For |
+|---|---|---|---|---|
+| **Cross-Encoder** | High (NDCG@10: 0.85+) | Medium (200ms–2s) | Low (~$0.025/M tokens) | Production RAG |
+| **Pointwise LLM** | Medium (NDCG@10: 0.70+) | High (1–3s) | High ($0.50–$5/M tokens) | Prototyping |
+| **Listwise LLM** | Highest for small k (0.90+) | Highest (>5s) | High | Research, specialized |
+
+**Training signal types:** Pairwise (ELO-based: learn "A > B") mirrors human judgment and produces well-calibrated probability scores. Listwise optimizes the full ranking at once. Pointwise assigns absolute scores — simplest but least calibrated.
+
+### Candidate Set Sizing by Domain
+
+| Domain | Recommended k | Notes |
+|---|---|---|
+| Q&A / chatbot | 25–50 | MRR matters most; speed critical |
+| E-commerce | 50–75 | Conversion-weighted scoring |
+| Financial / compliance | 100–150 | Exhaustive precision required |
+| Web search | 100–200 | Thoroughness over latency |
+
+Cost scales linearly with k; diminishing returns beyond 100 candidates make 50–75 the default sweet spot.
+
+### Reranking as Cost Reduction
+
+Reranking enables filtering candidates before expensive LLM calls. Example at 10 req/s, 75 candidates of 500 tokens each with GPT-4o:
+- Naive (all to LLM): $162,000/day
+- With cross-encoder reranker (top 20 to LLM): $44,010/day → **72% cost reduction** at 95% accuracy retention
+
+### Leading Providers
+
+| Provider | Notes |
+|---|---|
+| ZeroEntropy | Open-weight; fastest latency (60ms); licensable for VPC/on-prem |
+| Cohere | Fast closed-source; strong multilingual |
+| Voyage AI | Instruction-following; agent/conversational tuning |
+| Jina AI | Open-weight; multimodal (images, PDFs) |
+| Salesforce | Llama-based; 4B and 8B variants |
+
+### Implementation Optimization
+
+| Parameter | Trade-off |
+|---|---|
+| **Initial candidate count (N)** | More → better recall, higher reranking cost |
+| **Reranking depth (K)** | More → better accuracy, higher latency |
+| **Result caching** | Cache reranked results for recurring queries to amortize latency |
+
+**Long documents:** Rerankers have input length limits. Chunk documents before retrieval, rerank at the chunk level, then optionally aggregate scores across chunks from the same source document to recover document-level relevance.
+
+### Real-World Benchmarks
+
+| Application | Approach | Result |
+|---|---|---|
+| Enterprise search | Two-stage retrieval + reranking | +40% MRR; faster information discovery |
+| Customer chatbot | ColBERT reranking stage added | −25% off-topic responses |
+| Academic research | Domain-specific reranker on scientific abstracts | +35% nDCG@10 |
+
+### Reranking Future Trends
+
+| Trend | Description |
+|---|---|
+| **Multimodal reranking** | Cross-modal attention between text queries and images/video/audio |
+| **Few-shot / zero-shot** | In-context learning and instruction tuning to avoid task-specific training data |
+| **Hardware acceleration** | Quantization and sparse attention to reduce latency at serving time |
 
 ---
 

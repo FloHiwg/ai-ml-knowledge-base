@@ -224,6 +224,26 @@ January 2026 practitioner update on how multi-agent architecture has converged: 
 
 ---
 
+## Reranking Explained: Why It Matters for RAG Systems
+
+**File:** `summaries/Reranking Explained Why It Matters for RAG Systems.md`  
+**Type:** article  
+**Topics:** reranking, RAG, cross-encoder, ColBERT, retrieval, evaluation
+
+Introductory-to-intermediate guide covering the two-stage retrieval model (fast retrieval → reranking), all four reranker types (cross-encoder, ColBERT, LLM-based, API), implementation optimization (candidate count, caching, long-doc chunking), and real-world benchmarks (+40% MRR enterprise search, −25% off-topic chatbot, +35% nDCG@10 academic). Also covers future trends: multimodal reranking, few-shot techniques, and hardware acceleration.
+
+---
+
+## Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog
+
+**File:** `summaries/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog.md`  
+**Type:** article  
+**Topics:** reranking, RAG, retrieval, cross-encoder, NDCG, cost-optimization
+
+ZeroEntropy's practitioner guide to reranking model selection. Covers model type trade-offs (cross-encoder vs. LLM pointwise/listwise), training signals (pairwise/ELO is best-calibrated), candidate set sizing by domain (25–50 for Q&A, 100–150 for finance), and cost savings (72% reduction by filtering before LLM calls). Benchmarks ZeroEntropy zerank-1 vs. Cohere, Voyage, Jina, and Salesforce rerankers.
+
+---
+
 ## A Practitioners Guide to Retrieval Augmented Generation (RAG)
 
 **File:** `summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG).md`  

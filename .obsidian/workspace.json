@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "knowledge-base/wiki/applications/agent-harness.md",
+                "file": "knowledge-base/wiki/training/pretraining.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "agent-harness"
+              "title": "pretraining"
             }
           }
         ]
@@ -74,7 +74,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -156,13 +157,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "knowledge-base/wiki/applications/agent-harness.md",
+                "file": "knowledge-base/wiki/training/pretraining.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of agent-harness"
+              "title": "Outline of pretraining"
             }
           }
         ],
@@ -185,6 +186,25 @@
   },
   "active": "435200c0d39745bc",
   "lastOpenFiles": [
+    "knowledge-base/manual/ML AI Engineering Cheat Sheet.md",
+    "knowledge-base/summaries/Reranking Explained Why It Matters for RAG Systems.md",
+    "knowledge-base/manual/Search Interface PRD.md",
+    "knowledge-base/queries/agentfile-length-and-authorship.md",
+    "knowledge-base/summaries/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog.md",
+    "knowledge-base/raw/articles/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog.md",
+    "knowledge-base/raw/articles/Reranking Explained Why It Matters for RAG Systems.md",
+    "knowledge-base/raw/articles/Reranking Explained Why It Matters for RAG Systems/image.jpeg",
+    "knowledge-base/raw/articles/Reranking Explained Why It Matters for RAG Systems",
+    "knowledge-base/queries/harness-engineering-glossary.md",
+    "knowledge-base/queries/types-of-evaluators.md",
+    "knowledge-base/wiki/applications/rag.md",
+    "knowledge-base/summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG).md",
+    "knowledge-base/wiki/concepts/distillation.md",
+    "knowledge-base/summaries/Vision Transformers - by Cameron R. Wolfe, Ph.D..md",
+    "knowledge-base/wiki/architecture/pre-transformer-architectures.md",
+    "knowledge-base/wiki/training/pretraining.md",
+    "knowledge-base/wiki/index.md",
+    "knowledge-base/wiki/applications/agent-harness.md",
     "knowledge-base/summaries/Harness engineering leveraging Codex in an agent-first world  OpenAI.md",
     "knowledge-base/summaries/AINews Is Harness Engineering real - Latent.Space.md",
     "knowledge-base/summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog.md",
@@ -200,7 +220,6 @@
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/harness-engineering.png",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/harness-components.png",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/gpt-6.png",
-    "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog/context-firewall.png",
     "knowledge-base/raw/articles/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog",
     "knowledge-base/raw/articles/AINews Is Harness Engineering real - Latent.Space.md",
     "knowledge-base/raw/articles/AINews Is Harness Engineering real - Latent.Space",
@@ -209,28 +228,10 @@
     "knowledge-base/health-checks/2026-04-13.md",
     "tools/search/search.db-journal",
     "tools/search/pyproject.toml",
-    "knowledge-base/wiki/applications/agent-harness.md",
-    "knowledge-base/summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin.md",
-    "knowledge-base/summaries/How OpenAI, Gemini, and Claude Use Agents to Power Deep Research.md",
-    "knowledge-base/wiki/evaluation/alignment-evaluation.md",
-    "knowledge-base/summaries/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise.md",
-    "knowledge-base/raw/articles/Extreme Harness Engineering for Token Billionaires 1M LOC, 1B toksday, 0% human code, 0% human review — Ryan Lopopolo, OpenAI Frontier & Symphony.md",
     "knowledge-base/raw/articles/Extreme Harness Engineering for Token Billionaires 1M LOC, 1B toksday, 0% human code, 0% human review — Ryan Lopopolo, OpenAI Frontier & Symphony",
-    "knowledge-base/raw/articles/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin.md",
-    "knowledge-base/raw/articles/How OpenAI, Gemini, and Claude Use Agents to Power Deep Research.md",
     "knowledge-base/raw/articles/How OpenAI, Gemini, and Claude Use Agents to Power Deep Research",
-    "knowledge-base/raw/articles/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise.md",
     "knowledge-base/raw/articles/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise",
-    "knowledge-base/summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai.md",
-    "knowledge-base/raw/articles/Evaluating RAG systems with synthetic data and LLM judge - Modulai.md",
     "knowledge-base/raw/articles/Evaluating RAG systems with synthetic data and LLM judge - Modulai",
-    "knowledge-base/wiki/applications/guardrails.md",
-    "knowledge-base/summaries/Patterns for Building LLM-based Systems & Products.md",
-    "knowledge-base/summaries/Design Patterns for Securing LLM Agents against Prompt Injections.md",
-    "knowledge-base/raw/articles/Patterns for Building LLM-based Systems & Products.md",
-    "knowledge-base/raw/articles/Patterns for Building LLM-based Systems & Products",
-    "knowledge-base/raw/articles/Design Patterns for Securing LLM Agents against Prompt Injections.md",
-    "knowledge-base/summaries/Teaching Language Models to use Tools.md",
     "Untitled 1.canvas",
     "Untitled.canvas"
   ]
