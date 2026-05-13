@@ -41,6 +41,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[inference/decoding-strategies]] | Autoregressive generation, temperature, top-K, nucleus sampling |
 | [[inference/prompt-engineering]] | Prompt structure, system/user prompts, best practices, versioning, defensive prompting |
 | [[inference/prompting-and-reasoning]] | Zero/few-shot, CoT, Self-Consistency, ToT, GoT |
+| [[inference/recursive-language-models]] | RLM paradigm: REPL-based recursion, unbounded context, programmatic sub-calls, long-context and reasoning scaling |
 
 ---
 
