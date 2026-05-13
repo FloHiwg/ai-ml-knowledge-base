@@ -1,7 +1,7 @@
 # RAG — Retrieval Augmented Generation
 
-**Related:** [[inference/decoding-strategies]] · [[applications/agentic-patterns]] · [[evaluation/llm-as-a-judge]]
-**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG)]] · [[summaries/Experimenting with LLMs to Research, Reflect, and Plan]] · [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai]] · [[summaries/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog]] · [[summaries/Reranking Explained Why It Matters for RAG Systems]] · [[summaries/Agentic Design Patterns/14 Knowledge Retrieval (RAG)]]
+**Related:** [[applications/graphrag]] · [[inference/decoding-strategies]] · [[applications/agentic-patterns]] · [[evaluation/llm-as-a-judge]]
+**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG)]] · [[summaries/Experimenting with LLMs to Research, Reflect, and Plan]] · [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai]] · [[summaries/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog]] · [[summaries/Reranking Explained Why It Matters for RAG Systems]] · [[summaries/Agentic Design Patterns/14 Knowledge Retrieval (RAG)]] · [[summaries/Microsoft GraphRAG Documentation]]
 
 ---
 
@@ -32,7 +32,7 @@ Documents are chunked and embedded into dense vectors. The database stores these
 
 Instead of a flat vector index, stores relational structure — how entities and concepts are connected. Enables multi-hop retrieval ("what is the CEO of the company that acquired X?") without requiring all facts to appear in a single passage.
 
-This is the core benefit of **GraphRAG**: it can answer questions whose evidence is fragmented across multiple documents because the retrieval unit is not just a chunk, but a path through explicit relationships.
+This is the core benefit of [[applications/graphrag]]: it can answer questions whose evidence is fragmented across multiple documents because the retrieval unit is not just a chunk, but a path through explicit relationships, a graph neighborhood, or a precomputed community summary.
 
 ### Agentic RAG
 
@@ -294,6 +294,20 @@ HyDE (Gao et al. 2022) addresses the query-document distribution mismatch: queri
 3. Search the real corpus using that embedding
 
 The hypothetical document occupies similar embedding space to real documents, bridging the distribution gap. **No labeled training pairs required** — works zero-shot on new domains.
+
+### GraphRAG: Graph-Structured Retrieval
+
+[[applications/graphrag]] extends RAG by indexing source documents into a graph-centered knowledge model:
+
+- TextUnits preserve chunk-level provenance
+- Entities and Relationships form the graph
+- optional Covariates capture extracted claims
+- hierarchical Communities expose graph clusters
+- Community Reports summarize clusters for global search
+
+This creates several query surfaces. **Global Search** answers whole-corpus questions by map-reducing over community reports. **Local Search** starts from semantically relevant entities, then expands through connected text units, relationships, covariates, and community reports. **DRIFT Search** combines both: it starts from community-level context, generates follow-up questions, and uses local search to refine the answer.
+
+Operationally, GraphRAG is more expensive than ordinary vector RAG because graph extraction is LLM-heavy. Microsoft estimates graph extraction is roughly 75% of indexing cost. FastGraphRAG reduces cost by replacing LLM entity/relationship extraction with NLP noun-phrase extraction and co-occurrence, but the resulting graph is noisier.
 
 ### Embedding Model Options
 

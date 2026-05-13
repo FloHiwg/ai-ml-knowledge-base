@@ -66,6 +66,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[concepts/distillation]] | Knowledge distillation, DeiT distillation token, capability distillation (DeepSeek-R1) — three distinct uses disambiguated |
 | [[concepts/model-collapse]] | Model collapse: generational training on synthetic data, two phases, theoretical proofs, mitigations |
 | [[concepts/autograd]] | Backpropagation, computation graphs, chain rule, scalar `Value` engine (microgpt) |
+| [[concepts/community-detection]] | Graph community detection, modularity, CPM, Louvain failure modes, Leiden guarantees |
 
 ---
 
@@ -74,6 +75,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | Page | What it covers |
 |---|---|
 | [[applications/rag]] | RAG, vector databases, retrieval techniques, reranking, FiD, RETRO, HyDE |
+| [[applications/graphrag]] | GraphRAG indexing, knowledge model, community reports, Global/Local/DRIFT search |
 | [[applications/agentic-patterns]] | Agentic patterns, MCP, A2A, memory, tool use |
 | [[applications/prompt-injection]] | Prompt injection attacks, indirect injection, exfiltration, mitigations, architectural defense patterns |
 | [[applications/guardrails]] | Structural, syntactic, semantic, safety, and input guardrails; Guidance, NeMo-Guardrails, SelfCheckGPT |

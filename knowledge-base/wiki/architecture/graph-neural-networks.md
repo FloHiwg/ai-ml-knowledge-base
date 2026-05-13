@@ -1,13 +1,15 @@
 # Graph Neural Networks
 
-**Related:** [[architecture/attention]] · [[inference/prompting-and-reasoning]]  
-**Sources:** [[summaries/Graph-Based Prompting and Reasoning with Language Models]]
+**Related:** [[architecture/attention]] · [[inference/prompting-and-reasoning]] · [[concepts/community-detection]] · [[applications/graphrag]]  
+**Sources:** [[summaries/Graph-Based Prompting and Reasoning with Language Models]] · [[summaries/From Louvain to Leiden guaranteeing well-connected communities]] · [[summaries/Microsoft GraphRAG Documentation]]
 
 ---
 
 ## Why Graphs?
 
 Standard deep learning (transformers, CNNs) handles Euclidean data — sequences and grids. Many real-world structures are **non-Euclidean**: molecules, knowledge graphs, social networks, and reasoning chains. Graph Neural Networks (GNNs) operate on graph-structured data where the topology (who is connected to whom) carries meaning.
+
+For non-neural graph clustering and partitioning methods such as Louvain and Leiden community detection, see [[concepts/community-detection]].
 
 ---
 
@@ -36,6 +38,12 @@ This is exactly self-attention applied to a graph's adjacency structure instead 
 ---
 
 ## Graph-Based Reasoning with LLMs
+
+### Graphs as Retrieval Structure
+
+[[applications/graphrag]] uses graph structure as a retrieval substrate rather than a neural layer: LLMs extract entities and relationships from TextUnits, hierarchical Leiden clustering finds communities, and community reports summarize those clusters for global search. Local search then uses entities as entry points into connected text units, relationships, covariates, and community reports.
+
+This is distinct from GNNs: the graph is not necessarily encoded by message passing. The key idea is representational: graph topology lets retrieval follow relationships and aggregate community-level evidence when ordinary vector similarity would only return isolated chunks.
 
 ### Prompting Hierarchy
 
