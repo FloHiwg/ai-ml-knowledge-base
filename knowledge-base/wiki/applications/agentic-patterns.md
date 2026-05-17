@@ -1,7 +1,7 @@
 # Agentic Patterns
 
-**Related:** [[applications/rag]] · [[applications/prompt-injection]] · [[applications/agent-harness]] · [[inference/prompting-and-reasoning]] · [[concepts/agi-and-intelligence]] · [[evaluation/alignment-evaluation]] · [[evaluation/agent-evaluation-and-monitoring]]  
-**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/Building Multi-Agent Systems (Part 3) - by Shrivu Shankar]] · [[summaries/LLM Powered Autonomous Agents  Lil'Log]] · [[summaries/AI Agents from First Principles]] · [[summaries/Prompt injection What's the worst that can happen]] · [[summaries/Teaching Language Models to use Tools]] · [[summaries/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise]] · [[summaries/How OpenAI, Gemini, and Claude Use Agents to Power Deep Research]] · [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Agentic Design Patterns/00 Index]]
+**Related:** [[applications/rag]] · [[applications/prompt-injection]] · [[applications/agent-harness]] · [[inference/prompting-and-reasoning]] · [[concepts/agi-and-intelligence]] · [[evaluation/alignment-evaluation]] · [[evaluation/agent-evaluation-and-monitoring]] · [[inference/recursive-language-models]]
+**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/Building Multi-Agent Systems (Part 3) - by Shrivu Shankar]] · [[summaries/LLM Powered Autonomous Agents  Lil'Log]] · [[summaries/AI Agents from First Principles]] · [[summaries/Prompt injection What's the worst that can happen]] · [[summaries/Teaching Language Models to use Tools]] · [[summaries/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise]] · [[summaries/How OpenAI, Gemini, and Claude Use Agents to Power Deep Research]] · [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Agentic Design Patterns/00 Index]] · [[summaries/Recursive Language Models]]
 
 ---
 
@@ -360,3 +360,15 @@ Over thousands of tokens, context decay is real. Three techniques maintain coher
 - **Todos** — persistent task list re-injected at the *end* of context (where the model pays most attention)
 - **Reminders** — harness appends hints to tool results based on heuristics (n tool calls since last reminder, keyword in prompt)
 - **Automated compaction** — when context fills, a separate LLM call summarizes history and reboots the agent from that summary; works best with plan checkpoints
+
+### Recursive Language Models (RLM) — programmatic self-orchestration
+
+**See [[inference/recursive-language-models]] for full details.**
+
+RLMs introduce a distinct agentic pattern: the model *programmatically invokes itself* inside a REPL, rather than verbalizing sub-agent calls autoregressively. This removes the fundamental bound that the number of sub-calls ≤ model output length. Key differences from standard sub-agent delegation:
+
+- **Prompt placement:** Standard scaffolds load P into the model context → bounded by K. RLMs store P as a REPL variable; the root model never sees the full prompt.
+- **Recursion:** Standard scaffolds verbalize self-calls as text → bounded by output length. RLMs invoke `llm_query()` programmatically inside REPL loops → Ω(|P|) or Ω(|P|²) calls.
+- **Output:** Standard scaffolds use autoregressive `Finish` → bounded by K. RLMs build answers in REPL variables → unbounded output.
+
+This pattern is most powerful for tasks requiring dense access to very long inputs (e.g., analyzing every pair of lines in a 1M-token document) or long compositional reasoning with interdependent sub-problems.

@@ -371,3 +371,25 @@ Karpathy interview arguing for calibrated AGI optimism: decade timescale, not mo
 **Topics:** pretraining, autograd, transformer, tokenization, optimization, inference
 
 Andrej Karpathy's 200-line, zero-dependency Python implementation of a complete GPT: character-level tokenizer, scalar autograd (`Value` class), GPT-2-like architecture, Adam optimizer, training loop, and temperature sampling. Central thesis: the gap between microgpt (4,192 params) and production LLMs (hundreds of billions) is entirely *efficiency*, not algorithm. Key insight: the KV cache is conceptually always present during training — production training just hides it inside parallelized batched attention.
+
+---
+
+## A Path Towards Autonomous Machine Intelligence — LeCun
+
+**File:** `summaries/A Path Towards Autonomous Machine Intelligence.md`  
+**Type:** paper  
+**Topics:** world-models, jepa, self-supervised-learning, energy-based-models, cognitive-architecture, common-sense, hierarchical-planning
+
+LeCun's 2022 position paper proposing a cognitive architecture for autonomous intelligence centered on learned predictive world models. Three main contributions: (1) fully differentiable cognitive architecture with configurator, world model, cost module, and actor; (2) JEPA — non-generative joint-embedding architecture that predicts representations, not raw outputs, learned via non-contrastive SSL; (3) H-JEPA for hierarchical multi-timescale prediction and planning. Argues strongly against scaling-only and reward-only paths, positioning world model learning as the missing ingredient for human-level AI.
+
+---
+
+## Recursive Language Models — Zhang et al.
+
+**File:** `summaries/Recursive Language Models.md`  
+**Type:** paper  
+**Topics:** recursive-language-models, long-context, agentic-patterns, inference-time-scaling, reasoning, training
+
+MIT CSAIL paper introducing Recursive Language Models (RLMs): an inference paradigm that treats the user prompt as an external environment variable in a persistent REPL, with the model writing code to peek, decompose, and recursively invoke itself over that variable. Enables unbounded input/output/semantic work, bypassing context limits through programmatic sub-calls rather than autoregressive generation. Demonstrates >10M-token processing, 58.0% F1 on quadratic-complexity dense-access tasks (OOLONG-Pairs), and strong long-reasoning performance (LongCoT-mini). Trained native RLM-Qwen3-8B from 1,000 distilled trajectories shows +28.3% over base with >3× speedup. Proposes RLM trajectories as a new axis of scale complementary to reasoning models.
+
+

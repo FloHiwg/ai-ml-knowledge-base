@@ -1,7 +1,7 @@
 # Prompting and Reasoning Strategies
 
-**Related:** [[inference/decoding-strategies]] · [[inference/prompt-engineering]] · [[architecture/graph-neural-networks]] · [[training/fine-tuning]] · [[concepts/agi-and-intelligence]] · [[applications/agentic-patterns]]
-**Sources:** [[summaries/Graph-Based Prompting and Reasoning with Language Models]] · [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/LLM Powered Autonomous Agents  Lil'Log]] · [[summaries/AI Agents from First Principles]] · [[summaries/Agentic Design Patterns/17 Reasoning Techniques]] · [[summaries/AI Engineering/Chapter 5]]
+**Related:** [[inference/decoding-strategies]] · [[inference/prompt-engineering]] · [[architecture/graph-neural-networks]] · [[training/fine-tuning]] · [[concepts/agi-and-intelligence]] · [[applications/agentic-patterns]] · [[inference/recursive-language-models]]
+**Sources:** [[summaries/Graph-Based Prompting and Reasoning with Language Models]] · [[summaries/Andrej Karpathy — AGI is still a decade away]] · [[summaries/LLM Powered Autonomous Agents  Lil'Log]] · [[summaries/AI Agents from First Principles]] · [[summaries/Agentic Design Patterns/17 Reasoning Techniques]] · [[summaries/AI Engineering/Chapter 5]] · [[summaries/Recursive Language Models]]
 
 ---
 
@@ -191,5 +191,18 @@ This is why lightweight prompting, self-correction, ToT, and ReAct can all be se
 | Self-Consistency | K | K× | Discrete-answer problems |
 | ToT | Many | High | Planning, puzzles |
 | GoT | Many | High | Merge-able sub-problems |
+| RLM | Ω(\|P\|) to Ω(\|P\|²) | High (median cheap) | Unbounded context, dense-access tasks, long reasoning |
 
 Start with the simplest method that works. GoT/ToT are rarely worth the cost unless the task structure genuinely requires merging or backtracking.
+
+### Recursive Language Models (RLM) — a new axis of inference-time compute
+
+**See [[inference/recursive-language-models]] for full details.**
+
+RLMs represent a fundamentally different axis of inference-time scaling: instead of lengthening the *model's internal reasoning chain* (like reasoning models), they scale the *amount of structured, programmatic work* the model orchestrates outside its own context window. The user prompt is stored as a REPL variable; the model writes Python code to inspect it, launch sub-LLM calls in loops, and accumulate results. This enables:
+
+- **Input scaling:** >10M tokens (two orders of magnitude beyond base context)
+- **Output scaling:** Unbounded final answers built incrementally in REPL variables
+- **Work scaling:** Ω(|P|) or even Ω(|P|²) sub-LLM calls inside programmatic loops
+
+The key insight is that only constant-size REPL metadata is appended to the root model's context per turn. Arbitrary numbers of sub-calls happen programmatically, not autoregressively. RLMs are complementary to reasoning models — combining RLM scaffolding with a reasoning model (e.g., GPT-5.2) yields better results than either alone.
