@@ -65,6 +65,146 @@ On LongCoT-mini (compositional problems with interdependent sub-problems), RLM(G
 
 ---
 
+## Practical Usage Patterns
+
+RLMs are useful when the bottleneck is not "the model cannot think" but "the model cannot inspect enough material, in enough combinations, without losing detail." The practical move is to give the model a **handle** to the full input plus tools for slice access, sub-calls, and persistent intermediate state.
+
+### Example 1: Long-document analysis
+
+Instead of pasting a 500-page paper, contract, or transcript into the prompt, store it in `context` and ask the root model to inspect chunks:
+
+```python
+context = load_text("long_document.md")
+
+sections = split_by_heading(context)
+section_notes = {}
+
+for title, text in sections.items():
+    section_notes[title] = llm_query(f"""
+    Extract the claims, definitions, evidence, and unresolved questions.
+
+    Section: {title}
+    Text:
+    {text}
+    """)
+
+Final = llm_query(f"""
+Synthesize the document from these section notes.
+Preserve disagreements, caveats, and exact terminology.
+
+Notes:
+{section_notes}
+""")
+```
+
+This works better than one-shot summarization when the final answer needs details from many distant sections.
+
+### Example 2: Codebase review
+
+For a codebase question, the root model can first filter files, then deeply inspect only relevant files:
+
+```python
+question = "Where is authentication handled, and what security risks exist?"
+files = list_repo_files()
+
+candidates = []
+for path in files:
+    preview = read_file(path, max_chars=12000)
+    relevance = llm_query(f"""
+    Is this file relevant to authentication? Return YES/NO and why.
+
+    File: {path}
+    Content:
+    {preview}
+    """)
+    if relevance.startswith("YES"):
+        candidates.append((path, relevance))
+
+reviews = {}
+for path, reason in candidates:
+    reviews[path] = llm_query(f"""
+    Review this file for authentication behavior and security risks.
+
+    User question: {question}
+    Selection reason: {reason}
+    Full file:
+    {read_file(path)}
+    """)
+
+Final = llm_query(f"""
+Answer the user question using these file reviews.
+Group risks by severity and cite file paths.
+
+Reviews:
+{reviews}
+""")
+```
+
+The RLM pattern separates **search**, **local analysis**, and **global synthesis**, which makes the workflow more robust than asking one model call to reason over every file at once.
+
+### Example 3: Dense consistency checks
+
+RLMs become especially valuable when every item must be compared against many other items, such as checking duplicated claims across a knowledge base:
+
+```python
+pages = load_wiki_pages()
+claims_by_page = {
+    page: llm_query(f"Extract atomic claims from this page:\n\n{text}")
+    for page, text in pages.items()
+}
+
+conflicts = []
+for page_a, claims_a in claims_by_page.items():
+    for page_b, claims_b in claims_by_page.items():
+        if page_a >= page_b:
+            continue
+        result = llm_query(f"""
+        Compare these claims for contradictions, stale facts, or mismatched definitions.
+
+        {page_a}:
+        {claims_a}
+
+        {page_b}:
+        {claims_b}
+        """)
+        if "NO_CONFLICTS" not in result:
+            conflicts.append((page_a, page_b, result))
+
+Final = conflicts
+```
+
+This is the kind of O(|P|²) semantic work that ordinary long-context prompting cannot express cleanly: the model is not merely reading more tokens, it is orchestrating many structured comparisons.
+
+### Minimal scaffold template
+
+In practice, an RLM-style system needs four ingredients:
+
+| Ingredient | Purpose |
+|---|---|
+| `context` | Full user input stored outside the model context |
+| `peek` / `read` functions | Controlled access to slices, files, sections, or records |
+| `llm_query` / `rlm_query` | Programmatic sub-calls for local analysis or recursive decomposition |
+| persistent variables | Intermediate notes, indexes, candidate lists, proofs, and final answer state |
+
+The root prompt should emphasize process over answer generation:
+
+```text
+The full input is stored in `context`. Do not ask to see it all at once.
+Write code to inspect relevant slices, call `llm_query` on bounded snippets,
+store intermediate results in variables, and set `Final` when the answer is ready.
+Prefer structured passes: index -> filter -> analyze -> synthesize -> verify.
+```
+
+Use an RLM when:
+- The input is too large for direct context.
+- The answer depends on details spread across many places.
+- The task requires repeated local judgments, pairwise comparisons, or verification loops.
+- Losing detail through summarization would change the answer.
+
+Avoid an RLM when a single retrieval query, a short prompt, or a direct deterministic script is enough. The scaffold adds overhead, so it should buy either scale, fidelity, or structured reasoning.
+
+---
+
 ## Training Native RLMs
 
 The paper demonstrates that small models can be quickly trained to act as RLMs:
