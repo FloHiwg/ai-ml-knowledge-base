@@ -15,6 +15,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[architecture/pre-transformer-architectures]] | CNN, RNN, LSTM, GRU, GAN |
 | [[architecture/graph-neural-networks]] | GCN, GAT, graph-based reasoning |
 | [[architecture/mixture-of-experts]] | MoE layers, routing, load balancing, expert capacity, MLA, MTP, MoE LLMs |
+| [[architecture/jepa]] | Joint Embedding Predictive Architecture: non-generative predictive world model via SSL |
 
 ---
 
@@ -40,6 +41,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[inference/decoding-strategies]] | Autoregressive generation, temperature, top-K, nucleus sampling |
 | [[inference/prompt-engineering]] | Prompt structure, system/user prompts, best practices, versioning, defensive prompting |
 | [[inference/prompting-and-reasoning]] | Zero/few-shot, CoT, Self-Consistency, ToT, GoT |
+| [[inference/recursive-language-models]] | RLM paradigm: REPL-based recursion, unbounded context, programmatic sub-calls, long-context and reasoning scaling |
 
 ---
 
@@ -67,6 +69,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[concepts/model-collapse]] | Model collapse: generational training on synthetic data, two phases, theoretical proofs, mitigations |
 | [[concepts/autograd]] | Backpropagation, computation graphs, chain rule, scalar `Value` engine (microgpt) |
 | [[concepts/community-detection]] | Graph community detection, modularity, CPM, Louvain failure modes, Leiden guarantees |
+| [[concepts/world-models]] | Predictive world models, intuitive physics, common sense, JEPA, hierarchical planning |
 
 ---
 
