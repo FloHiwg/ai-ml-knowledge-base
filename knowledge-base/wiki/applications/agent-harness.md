@@ -1,7 +1,7 @@
 # Agent Harness Engineering
 
-**Related:** [[applications/agentic-patterns]] · [[applications/prompt-injection]] · [[applications/guardrails]] · [[applications/claude-skills]] · [[inference/prompting-and-reasoning]]  
-**Sources:** [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]] · [[summaries/AINews Is Harness Engineering real - Latent.Space]] · [[summaries/Harness engineering leveraging Codex in an agent-first world  OpenAI]] · [[summaries/Skill authoring best practices - Claude API Docs]]
+**Related:** [[applications/agentic-patterns]] · [[applications/loop-engineering]] · [[applications/prompt-injection]] · [[applications/guardrails]] · [[applications/claude-skills]] · [[inference/prompting-and-reasoning]]
+**Sources:** [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]] · [[summaries/AINews Is Harness Engineering real - Latent.Space]] · [[summaries/Harness engineering leveraging Codex in an agent-first world  OpenAI]] · [[summaries/Skill authoring best practices - Claude API Docs]] · [[summaries/Loop Engineering]]
 
 ---
 
@@ -22,6 +22,19 @@ A live debate (as of early 2026) about where the primary leverage in agent engin
 **Agent = Model + Harness.** The Harness is all engineering infrastructure beyond the model itself — the orchestration loop, tool system, context management, sub-agent infrastructure, permissions, middleware, and error handling. If the model is the engine, the Harness is the chassis, drivetrain, and cockpit.
 
 Harness engineering is not a one-time static design. It co-evolves with model capability: as models grow stronger, prompts become simpler and the engineering focus shifts to efficiency optimization — cache utilization, concurrency, and compression granularity.
+
+---
+
+## Harness Engineering vs. Loop Engineering
+
+An agent harness governs one agent's execution environment. [[applications/loop-engineering]] composes those capabilities into a recurring operational system:
+
+```text
+trigger -> discover work -> isolate workspace -> run agents
+        -> verify -> update durable state -> continue or escalate
+```
+
+The distinction is scope. Harness concerns include tool execution, context, permissions, and recovery within a run. Loop concerns include scheduling, cross-run memory, parallel worktrees, maker-checker roles, integrations, stopping conditions, and human escalation. Reliable loops depend on reliable harnesses, but add coordination and feedback-control failure modes of their own.
 
 ---
 

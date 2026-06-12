@@ -83,4 +83,5 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[applications/prompt-injection]] | Prompt injection attacks, indirect injection, exfiltration, mitigations, architectural defense patterns |
 | [[applications/guardrails]] | Structural, syntactic, semantic, safety, and input guardrails; Guidance, NeMo-Guardrails, SelfCheckGPT |
 | [[applications/agent-harness]] | Agent Harness engineering: ReAct loops, tool systems, context compression, sub-agents, permissions, hooks |
+| [[applications/loop-engineering]] | Recurring agent workflows: automation, worktree isolation, durable state, maker-checker verification, escalation |
 | [[applications/claude-skills]] | Claude API Skills: SKILL.md authoring, progressive disclosure, degrees of freedom, Claude A/B iteration |

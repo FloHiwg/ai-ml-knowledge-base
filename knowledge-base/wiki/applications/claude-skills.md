@@ -1,7 +1,7 @@
 # Claude Skills
 
-**Related:** [[applications/agent-harness]] · [[applications/agentic-patterns]] · [[inference/prompting-and-reasoning]]
-**Sources:** [[summaries/Skill authoring best practices - Claude API Docs]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]]
+**Related:** [[applications/agent-harness]] · [[applications/loop-engineering]] · [[applications/agentic-patterns]] · [[inference/prompting-and-reasoning]]
+**Sources:** [[summaries/Skill authoring best practices - Claude API Docs]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]] · [[summaries/Loop Engineering]]
 
 ---
 
@@ -176,5 +176,6 @@ List required packages explicitly in SKILL.md; verify availability before shippi
 ## Relationship to Other Concepts
 
 - The **instruction budget** concept from [[applications/agent-harness]] applies directly: Skills are a key lever for progressive disclosure, loading instructions on demand rather than front-loading
+- In [[applications/loop-engineering]], Skills are durable intent shared across recurring runs; they keep scheduled prompts small and prevent every cycle from re-deriving project conventions
 - Skills complement **sub-agents as context firewalls** — both prevent instruction budget exhaustion
 - The ETH Zurich finding that LLM-generated agentfiles hurt performance applies here: Skills should be written by hand, not auto-generated (see [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]])

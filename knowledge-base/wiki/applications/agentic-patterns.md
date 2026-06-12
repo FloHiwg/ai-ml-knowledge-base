@@ -1,7 +1,7 @@
 # Agentic Patterns
 
-**Related:** [[applications/rag]] · [[applications/prompt-injection]] · [[applications/agent-harness]] · [[inference/prompting-and-reasoning]] · [[concepts/agi-and-intelligence]] · [[evaluation/alignment-evaluation]] · [[evaluation/agent-evaluation-and-monitoring]] · [[inference/recursive-language-models]]
-**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/Building Multi-Agent Systems (Part 3) - by Shrivu Shankar]] · [[summaries/LLM Powered Autonomous Agents  Lil'Log]] · [[summaries/AI Agents from First Principles]] · [[summaries/Prompt injection What's the worst that can happen]] · [[summaries/Teaching Language Models to use Tools]] · [[summaries/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise]] · [[summaries/How OpenAI, Gemini, and Claude Use Agents to Power Deep Research]] · [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Agentic Design Patterns/00 Index]] · [[summaries/Recursive Language Models]]
+**Related:** [[applications/rag]] · [[applications/prompt-injection]] · [[applications/agent-harness]] · [[applications/loop-engineering]] · [[inference/prompting-and-reasoning]] · [[concepts/agi-and-intelligence]] · [[evaluation/alignment-evaluation]] · [[evaluation/agent-evaluation-and-monitoring]] · [[inference/recursive-language-models]]
+**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/Building Multi-Agent Systems (Part 3) - by Shrivu Shankar]] · [[summaries/LLM Powered Autonomous Agents  Lil'Log]] · [[summaries/AI Agents from First Principles]] · [[summaries/Prompt injection What's the worst that can happen]] · [[summaries/Teaching Language Models to use Tools]] · [[summaries/Findings from a Pilot Anthropic - OpenAI Alignment Evaluation Exercise]] · [[summaries/How OpenAI, Gemini, and Claude Use Agents to Power Deep Research]] · [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Agentic Design Patterns/00 Index]] · [[summaries/Recursive Language Models]] · [[summaries/Loop Engineering]]
 
 ---
 
@@ -314,6 +314,12 @@ Three challenges identified in foundational agent work (Weng 2023) that remain r
 3. **Natural language interface reliability** — formatting errors, occasional refusal; much agent code centers on parsing model output reliably.
 
 The 2026 architecture (below) progressively addresses these via sandboxes, context engineering, and compaction.
+
+---
+
+## Recurring Agent Loops
+
+[[applications/loop-engineering]] extends the single-session agent control loop into a persistent operational workflow. Scheduled or event-driven triggers discover work; isolated agents execute it; an independent verifier checks a success predicate; and durable external state determines what the next run should do. This adds cross-run memory, concurrency control, cost bounds, idempotency, and escalation to the standard observe-act loop.
 
 ---
 
