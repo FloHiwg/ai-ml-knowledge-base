@@ -1,7 +1,7 @@
 # RAG — Retrieval Augmented Generation
 
 **Related:** [[applications/graphrag]] · [[inference/decoding-strategies]] · [[applications/agentic-patterns]] · [[evaluation/llm-as-a-judge]]
-**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG)]] · [[summaries/Experimenting with LLMs to Research, Reflect, and Plan]] · [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai]] · [[summaries/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog]] · [[summaries/Reranking Explained Why It Matters for RAG Systems]] · [[summaries/Agentic Design Patterns/14 Knowledge Retrieval (RAG)]] · [[summaries/Microsoft GraphRAG Documentation]]
+**Sources:** [[manual/ML AI Engineering Cheat Sheet]] · [[summaries/A Practitioners Guide to Retrieval Augmented Generation (RAG)]] · [[summaries/Experimenting with LLMs to Research, Reflect, and Plan]] · [[summaries/Patterns for Building LLM-based Systems & Products]] · [[summaries/Evaluating RAG systems with synthetic data and LLM judge - Modulai]] · [[summaries/Ultimate Guide to Choosing the Best Reranking Model in 2026 — ZeroEntropy Blog]] · [[summaries/Reranking Explained Why It Matters for RAG Systems]] · [[summaries/Agentic Design Patterns/14 Knowledge Retrieval (RAG)]] · [[summaries/Microsoft GraphRAG Documentation]] · [[summaries/RAG is a knowledge interpreter. Time for a compiler — Compile-Time RAG - Freedium]]
 
 ---
 
@@ -44,6 +44,14 @@ Standard RAG retrieves context and passes it through. **Agentic RAG** adds a rea
 - decide that another retrieval round is needed before answering
 
 This is especially valuable in enterprise settings where multiple documents disagree or where raw retrieval tends to surface both draft and final policy versions.
+
+### Compile-Time RAG
+
+Compile-Time RAG shifts interpretation from query time to an offline **compile, index, serve** pipeline. A compiler builds task-specific artifacts—typed tables, entity profiles, clause maps, or dependency graphs—then validates them against an evaluation set. At query time, the agent retrieves a concise typed result with field-level provenance instead of repeatedly assembling an answer from raw chunks.
+
+This can remove the **agentic loop tax**: repeated query embedding, retrieval, context injection, and fact joining at every step. Pinecone's self-reported KRAFTBench figures were about 6,700 tokens per question for compiled retrieval versus 49,000 for agentic RAG, but these vendor results are not independently verified and compilation itself incurs substantial up-front LLM cost.
+
+The production default should be hybrid. Compile stable, repeatedly queried knowledge with predictable task shapes; retain runtime retrieval for rapidly changing data, unpredictable questions, and permissions that must be enforced per request. Compiled artifacts are snapshots, so freshness monitoring and scheduled recompilation are architectural requirements. See [[summaries/RAG is a knowledge interpreter. Time for a compiler — Compile-Time RAG - Freedium]].
 
 ---
 
@@ -347,3 +355,5 @@ RAG systems commonly fail in four ways:
 4. **Stale indexes** — the corpus changes faster than the embedding and retrieval pipeline is refreshed
 
 These are why reranking, hybrid retrieval, GraphRAG, and Agentic RAG matter: they solve different parts of the same grounding problem.
+
+Compile-Time RAG introduces an additional failure mode: **silent artifact staleness or omission**. Precomputed artifacts can resolve joins and lower runtime cost, but they may lose facts during compilation or age after their sources change. Iterative verification, field-level citations, and explicit recompilation triggers are therefore as important as retrieval metrics.

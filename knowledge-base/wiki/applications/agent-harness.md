@@ -1,7 +1,7 @@
 # Agent Harness Engineering
 
 **Related:** [[applications/agentic-patterns]] · [[applications/loop-engineering]] · [[applications/prompt-injection]] · [[applications/guardrails]] · [[applications/claude-skills]] · [[inference/prompting-and-reasoning]]
-**Sources:** [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]] · [[summaries/AINews Is Harness Engineering real - Latent.Space]] · [[summaries/Harness engineering leveraging Codex in an agent-first world  OpenAI]] · [[summaries/Skill authoring best practices - Claude API Docs]] · [[summaries/Loop Engineering]]
+**Sources:** [[summaries/Harnessing AI Agents The Design and Evolution of Harness Engineering  Weng Jialin]] · [[summaries/Scaling Managed Agents Decoupling the brain from the hands  Anthropic]] · [[summaries/Skill Issue Harness Engineering for Coding Agents  HumanLayer Blog]] · [[summaries/AINews Is Harness Engineering real - Latent.Space]] · [[summaries/Harness engineering leveraging Codex in an agent-first world  OpenAI]] · [[summaries/Skill authoring best practices - Claude API Docs]] · [[summaries/Loop Engineering]] · [[summaries/RAG is a knowledge interpreter. Time for a compiler — Compile-Time RAG - Freedium]]
 
 ---
 
@@ -81,6 +81,8 @@ With 3 concurrent tool calls, the first tool can start immediately when its para
 ## Context Management Strategies
 
 Long-running agents accumulate tool calls, results, and conversation history that quickly exhaust the context window. Strategies range from simple to complex:
+
+Before compressing accumulated context, remove avoidable work from the loop. Re-running retrieval at every step creates an **agentic loop tax**: repeated searches, duplicated raw chunks, and an ever-growing trajectory increase input tokens nonlinearly. For stable and repeatedly used knowledge, [[applications/rag#Compile-Time RAG]] can move interpretation into an offline artifact-building phase; dynamic and permission-gated facts should remain query-time retrieval. This reduces context at the source, while the compression layers below handle history that is genuinely necessary.
 
 ### 5-Layer Compression (Claude Code 2026)
 
