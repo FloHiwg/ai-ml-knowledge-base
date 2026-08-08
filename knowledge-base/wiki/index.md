@@ -30,6 +30,9 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[training/optimization]] | Learning rate schedules, gradient clipping, weight initialization |
 | [[training/reasoning-models]] | Long CoT, RLVR, GRPO, DeepSeek-R1, inference-time scaling, distillation |
 | [[training/continual-learning]] | Catastrophic forgetting, RL vs SFT, RL's Razor, on-policy data, EAFT |
+| [[training/value-based-reinforcement-learning]] | Monte Carlo, TD learning, SARSA, Q-learning, on-policy vs off-policy control |
+| [[training/model-based-reinforcement-learning]] | Environment models, dynamic programming, Dyna-Q, prioritized sweeping, planning |
+| [[training/policy-gradients-and-actor-critic]] | Policy-gradient theorem, REINFORCE, baselines, actor-critic methods |
 | [[training/peft-and-lora]] | LoRA low-rank decomposition, rank hyperparameter, adapter targets, QLoRA, forgetting prevention |
 
 ---
@@ -69,6 +72,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[concepts/model-collapse]] | Model collapse: generational training on synthetic data, two phases, theoretical proofs, mitigations |
 | [[concepts/autograd]] | Backpropagation, computation graphs, chain rule, scalar `Value` engine (microgpt) |
 | [[concepts/community-detection]] | Graph community detection, modularity, CPM, Louvain failure modes, Leiden guarantees |
+| [[concepts/reinforcement-learning]] | MDPs, returns, policies, values, Bellman equations, and the main RL method families |
 | [[concepts/world-models]] | Predictive world models, intuitive physics, common sense, JEPA, hierarchical planning |
 
 ---

@@ -1,10 +1,10 @@
 # A Path Towards Autonomous Machine Intelligence
 
-**Source:** [[raw/books/A Path Towards Autonomous Machine Intelligence]]  
+**Source:** [[raw/books/path_towards_autonomous_mach.pdf]]
 **Author:** Yann LeCun (Courant NYU / Meta)  
 **Year:** 2022 (version 0.9.2)  
 **Type:** Position paper / Cognitive architecture proposal  
-**Related:** [[concepts/agi-and-intelligence]] · [[architecture/jepa]] · [[concepts/world-models]] · [[training/pretraining]]
+**Related:** [[concepts/agi-and-intelligence]] · [[architecture/jepa]] · [[concepts/world-models]] · [[training/model-based-reinforcement-learning]] · [[summaries/Reinforcement Learning - Chapter 8 - Models and Planning]] · [[training/pretraining]]
 
 ---
 

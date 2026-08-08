@@ -1,7 +1,7 @@
 # Reasoning Models
 
-**Related:** [[training/fine-tuning]] · [[training/pretraining]] · [[inference/prompting-and-reasoning]] · [[inference/decoding-strategies]] · [[evaluation/benchmarks]] · [[evaluation/alignment-evaluation]]  
-**Sources:** [[summaries/Demystifying Reasoning Models - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Detecting misbehavior in frontier reasoning models  OpenAI]]
+**Related:** [[concepts/reinforcement-learning]] · [[training/policy-gradients-and-actor-critic]] · [[training/fine-tuning]] · [[training/pretraining]] · [[inference/prompting-and-reasoning]] · [[inference/decoding-strategies]] · [[evaluation/benchmarks]] · [[evaluation/alignment-evaluation]]
+**Sources:** [[summaries/Demystifying Reasoning Models - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Detecting misbehavior in frontier reasoning models  OpenAI]] · [[summaries/Reinforcement Learning - Chapter 13 - Policy Learning]]
 
 ---
 
@@ -63,6 +63,8 @@ The RL algorithm used by DeepSeek-R1. Alternative to PPO:
 - Cheaper and simpler than PPO with competitive performance
 
 The trend: RL algorithms for LLMs are simplifying (PPO → GRPO → REINFORCE variants) while RL training scale increases.
+
+In classical terms, a **critic** is a learned value function that evaluates the actor's actions. GRPO's "no critic" design removes that separate learned value estimator; REINFORCE-style updates likewise estimate a policy gradient without a bootstrapped critic, though they can still use baselines for variance reduction. See [[training/policy-gradients-and-actor-critic]].
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Source:** [[raw/articles/Continual Learning with RL for LLMs]]  
 **Author:** Cameron R. Wolfe  
-**Related:** [[summaries/Demystifying Reasoning Models - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Direct Preference Optimization (DPO)]] · [[summaries/Understanding and Using Supervised Fine-Tuning (SFT) for Language Models]]
+**Related:** [[summaries/Demystifying Reasoning Models - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Direct Preference Optimization (DPO)]] · [[summaries/Understanding and Using Supervised Fine-Tuning (SFT) for Language Models]] · [[summaries/Reinforcement Learning - Chapters 5-6 - Model-Free Value Learning]] · [[training/value-based-reinforcement-learning]]
 
 ---
 
