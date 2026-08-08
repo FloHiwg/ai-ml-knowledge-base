@@ -1,7 +1,7 @@
 # World Models
 
-**Related:** [[concepts/agi-and-intelligence]] · [[training/pretraining]] · [[training/self-supervised-learning]] · [[architecture/jepa]]
-**Sources:** [[summaries/A Path Towards Autonomous Machine Intelligence]]
+**Related:** [[concepts/agi-and-intelligence]] · [[concepts/reinforcement-learning]] · [[training/model-based-reinforcement-learning]] · [[training/pretraining]] · [[architecture/jepa]]
+**Sources:** [[summaries/A Path Towards Autonomous Machine Intelligence]] · [[summaries/Reinforcement Learning - Chapter 8 - Models and Planning]]
 
 ---
 
@@ -74,3 +74,7 @@ Actor proposes action sequence → World Model predicts outcomes → Cost module
 This is essentially reasoning-by-simulation. All modules are differentiable, so gradient-based optimization can search for optimal actions.
 
 Compare: classical RL (model-free) requires enormous trial counts because each rollout only yields a scalar reward. A learned world model makes learning dramatically more sample-efficient by enabling mental simulation before taking action.
+
+### Classical Model-Based RL Connection
+
+In classical RL, a model is defined operationally by its ability to predict the next state and reward for a state-action pair. [[training/model-based-reinforcement-learning|Model-based RL]] turns those predictions into simulated experience for planning. Dyna-Q shows the minimal loop: real experience updates both values and a model, then model-generated transitions supply extra value updates. Modern world-model research extends the same idea to learned, high-dimensional representations where constructing a useful state and predictive model is itself the central challenge.

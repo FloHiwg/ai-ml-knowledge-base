@@ -2,7 +2,7 @@
 
 **Source:** [[raw/articles/Demystifying Reasoning Models - by Cameron R. Wolfe, Ph.D.]]  
 **Author:** Cameron R. Wolfe  
-**Related:** [[summaries/Understanding and Using Supervised Fine-Tuning (SFT) for Language Models]] · [[summaries/Direct Preference Optimization (DPO)]] · [[summaries/The Anatomy of an LLM Benchmark]]
+**Related:** [[summaries/Understanding and Using Supervised Fine-Tuning (SFT) for Language Models]] · [[summaries/Direct Preference Optimization (DPO)]] · [[summaries/The Anatomy of an LLM Benchmark]] · [[summaries/Reinforcement Learning - Chapter 13 - Policy Learning]] · [[training/policy-gradients-and-actor-critic]]
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Source:** [[raw/articles/Direct Preference Optimization (DPO)]]  
 **Author:** Cameron R. Wolfe  
-**Related:** [[raw/articles/Understanding and Using Supervised Fine-Tuning (SFT) for Language Models]] · [[raw/articles/Language Model Training and Inference From Concept to Code]] · [[raw/articles/Language Models GPT and GPT-2 - by Cameron R. Wolfe, Ph.D.]]
+**Related:** [[raw/articles/Understanding and Using Supervised Fine-Tuning (SFT) for Language Models]] · [[raw/articles/Language Model Training and Inference From Concept to Code]] · [[raw/articles/Language Models GPT and GPT-2 - by Cameron R. Wolfe, Ph.D.]] · [[summaries/Reinforcement Learning - Chapter 13 - Policy Learning]] · [[training/policy-gradients-and-actor-critic]]
 
 ---
 

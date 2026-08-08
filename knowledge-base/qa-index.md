@@ -4,6 +4,46 @@ A compact index of all processed sources. Loaded in full for Q&A — keep each e
 
 ---
 
+## Reinforcement Learning - Chapters 3-4 - Foundations
+
+**File:** `summaries/Reinforcement Learning - Chapters 3-4 - Foundations.md`
+**Type:** book chapters
+**Topics:** reinforcement-learning, MDP, value-functions, Bellman-equations, dynamic-programming, generalized-policy-iteration
+
+Sutton & Barto's foundation for finite MDPs: agent-environment interaction, states, actions, rewards, episodic and continuing returns, policies, state/action values, and Bellman expectation and optimality equations. Chapter 4 turns those equations into model-based dynamic programming through policy evaluation, policy improvement, policy/value iteration, asynchronous updates, and generalized policy iteration.
+
+---
+
+## Reinforcement Learning - Chapters 5-6 - Model-Free Value Learning
+
+**File:** `summaries/Reinforcement Learning - Chapters 5-6 - Model-Free Value Learning.md`
+**Type:** book chapters
+**Topics:** reinforcement-learning, Monte-Carlo, temporal-difference, SARSA, Q-learning, on-policy, off-policy
+
+Compact treatment of model-free value learning. Contrasts complete-return Monte Carlo with bootstrapped one-step TD; explains target versus behavior policies, coverage and importance sampling; and derives SARSA as on-policy control and Q-learning as off-policy control. Also covers Expected SARSA and maximization bias/Double Q-learning.
+
+---
+
+## Reinforcement Learning - Chapter 8 - Models and Planning
+
+**File:** `summaries/Reinforcement Learning - Chapter 8 - Models and Planning.md`
+**Type:** book chapter
+**Topics:** reinforcement-learning, model-based-RL, planning, Dyna-Q, learned-models, prioritized-sweeping
+
+Unifies learning and planning as the same value-update machinery applied to real versus model-generated experience. Covers distribution and sample models, Dyna-Q's acting/direct-learning/model-learning/planning loop, model error and Dyna-Q+, prioritized sweeping, and how planning computation is focused.
+
+---
+
+## Reinforcement Learning - Chapter 13 - Policy Learning
+
+**File:** `summaries/Reinforcement Learning - Chapter 13 - Policy Learning.md`
+**Type:** book chapter
+**Topics:** reinforcement-learning, policy-gradient, REINFORCE, baselines, actor-critic, policy-learning
+
+Classical policy-learning foundation: direct policy parameterization, the policy-gradient theorem, Monte Carlo REINFORCE, action-independent baselines for variance reduction, and actor-critic methods that use TD errors for online lower-variance policy updates. Includes the value-based versus policy-based relationship.
+
+---
+
 ## AI Models Collapse When Trained on Recursively Generated Data — Shumailov et al.
 
 **File:** `summaries/Collapsing.md`  
@@ -391,5 +431,3 @@ LeCun's 2022 position paper proposing a cognitive architecture for autonomous in
 **Topics:** recursive-language-models, long-context, agentic-patterns, inference-time-scaling, reasoning, training
 
 MIT CSAIL paper introducing Recursive Language Models (RLMs): an inference paradigm that treats the user prompt as an external environment variable in a persistent REPL, with the model writing code to peek, decompose, and recursively invoke itself over that variable. Enables unbounded input/output/semantic work, bypassing context limits through programmatic sub-calls rather than autoregressive generation. Demonstrates >10M-token processing, 58.0% F1 on quadratic-complexity dense-access tasks (OOLONG-Pairs), and strong long-reasoning performance (LongCoT-mini). Trained native RLM-Qwen3-8B from 1,000 distilled trajectories shows +28.3% over base with >3× speedup. Proposes RLM trajectories as a new axis of scale complementary to reasoning models.
-
-

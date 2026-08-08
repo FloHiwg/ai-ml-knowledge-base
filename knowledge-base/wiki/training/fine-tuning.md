@@ -1,7 +1,7 @@
 # Fine-Tuning: SFT, RLHF, and DPO
 
-**Related:** [[training/pretraining]] · [[concepts/foundation-models]] · [[training/continual-learning]]  
-**Sources:** [[summaries/Understanding and Using Supervised Fine-Tuning (SFT) for Language Models]] · [[summaries/Direct Preference Optimization (DPO)]] · [[summaries/Continual Learning with RL for LLMs]]
+**Related:** [[training/pretraining]] · [[concepts/foundation-models]] · [[concepts/reinforcement-learning]] · [[training/policy-gradients-and-actor-critic]] · [[training/continual-learning]]
+**Sources:** [[summaries/Understanding and Using Supervised Fine-Tuning (SFT) for Language Models]] · [[summaries/Direct Preference Optimization (DPO)]] · [[summaries/Continual Learning with RL for LLMs]] · [[summaries/Reinforcement Learning - Chapter 13 - Policy Learning]]
 
 ---
 
@@ -53,6 +53,8 @@ SFT alone doesn't teach the model to *prefer* good responses over bad ones — t
 ---
 
 ## RLHF — Reinforcement Learning from Human Feedback
+
+RLHF's optimization stage belongs to the [[training/policy-gradients-and-actor-critic|policy-learning]] family: the language model is the policy, generated tokens are actions, and a learned reward signal evaluates completed behavior. PPO-style RLHF also uses value estimation, making the classical actor-critic distinction directly relevant.
 
 ### Process
 
