@@ -1,7 +1,7 @@
 # Model Selection
 
-**Related:** [[evaluation/benchmarks]] · [[evaluation/llm-as-a-judge]] · [[evaluation/agent-evaluation-and-monitoring]] · [[concepts/foundation-models]] · [[inference/prompt-engineering]]
-**Sources:** [[summaries/AI Engineering/Chapter 4]]
+**Related:** [[evaluation/benchmarks]] · [[evaluation/llm-as-a-judge]] · [[evaluation/agent-evaluation-and-monitoring]] · [[concepts/foundation-models]] · [[inference/prompt-engineering]] · [[concepts/ensemble-learning]]
+**Sources:** [[summaries/AI Engineering/Chapter 4]] · [[summaries/Tree-Based Methods - Bagging and Boosting]]
 
 ---
 
@@ -102,6 +102,8 @@ The final choice should be driven by your own eval stack.
 - include exact checks where possible and LLM judges where necessary
 - slice data by task type and failure mode
 - connect evaluation scores to business or product outcomes
+
+For a tabular prediction task, compare a random forest and boosted trees on the same validation rows. A forest’s out-of-bag error can guide tuning, but comparing it with a boosting score on a different split makes the gap hard to interpret. See [[concepts/ensemble-learning]] for a worked example.
 
 See [[evaluation/agent-evaluation-and-monitoring]] for the operational side of designing that pipeline.
 

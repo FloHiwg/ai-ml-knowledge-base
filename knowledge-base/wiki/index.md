@@ -68,6 +68,7 @@ A concept-oriented reference synthesized from articles, summaries, and notes. Ea
 | [[concepts/distillation]] | Knowledge distillation, DeiT distillation token, capability distillation (DeepSeek-R1) — three distinct uses disambiguated |
 | [[concepts/model-collapse]] | Model collapse: generational training on synthetic data, two phases, theoretical proofs, mitigations |
 | [[concepts/autograd]] | Backpropagation, computation graphs, chain rule, scalar `Value` engine (microgpt) |
+| [[concepts/ensemble-learning]] | Bagging and boosting, random forests, out-of-bag error, AdaBoost, gradient boosting, XGBoost |
 | [[concepts/community-detection]] | Graph community detection, modularity, CPM, Louvain failure modes, Leiden guarantees |
 | [[concepts/world-models]] | Predictive world models, intuitive physics, common sense, JEPA, hierarchical planning |
 
